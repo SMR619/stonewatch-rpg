@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/mode-4e-power.schema.json",
+  "title": "4e power",
+  "description": "DRAFT format: to be checked against the Rules Compendium in Phase 1. Effects are data the 4e rules module reads; no free-form code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "mode", "name", "status", "usage", "action", "target", "attack"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "mode": { "const": "4e" },
+    "name": { "$ref": "common.schema.json#/$defs/displayName" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "usage": { "enum": ["at_will", "encounter", "daily", "recharge"] },
+    "recharge": { "type": "integer", "minimum": 2, "maximum": 6, "description": "Recharges on this d6 roll or higher. Only with usage recharge." },
+    "action": { "enum": ["standard", "move", "minor", "free", "immediate_interrupt", "immediate_reaction", "opportunity", "no_action"] },
+    "keywords": { "$ref": "common.schema.json#/$defs/tags" },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shape"],
+      "properties": {
+        "shape": { "enum": ["melee", "ranged", "close_burst", "close_blast", "area_burst", "area_wall", "personal"] },
+        "range": { "type": "integer", "minimum": 0 },
+        "size": { "type": "integer", "minimum": 0 },
+        "who": { "enum": ["one_creature", "each_creature", "each_enemy", "each_ally", "self"] }
+      }
+    },
+    "attack": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["bonus", "vs"],
+          "properties": {
+            "bonus": { "type": "integer" },
+            "vs": { "enum": ["ac", "fortitude", "reflex", "will"] }
+          }
+        }
+      ]
+    },
+    "hit": { "$ref": "#/$defs/outcome" },
+    "miss": { "$ref": "#/$defs/outcome" },
+    "effect": { "$ref": "#/$defs/outcome" },
+    "text": { "type": "string", "maxLength": 600, "description": "Rules text shown to the player." },
+    "requires": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "Requirement tag, for example a weapon type." },
+    "source": { "type": "string", "maxLength": 80 }
+  },
+  "allOf": [
+    { "if": { "properties": { "usage": { "const": "recharge" } } }, "then": { "required": ["recharge"] }, "else": { "not": { "required": ["recharge"] } } }
+  ],
+  "$defs": {
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "damage": { "type": "string", "pattern": "^(\\d+d\\d+|\\d+\\[W\\])( ?\\+ ?(\\d+|str|con|dex|int|wis|cha))*$" },
+        "damageType": { "enum": ["acid", "cold", "fire", "force", "lightning", "necrotic", "poison", "psychic", "radiant", "thunder"] },
+        "halfDamage": { "type": "boolean" },
+        "conditions": { "$ref": "common.schema.json#/$defs/tags" },
+        "duration": { "enum": ["end_of_your_next_turn", "end_of_target_next_turn", "save_ends", "end_of_encounter"] },
+        "push": { "type": "integer", "minimum": 1 },
+        "pull": { "type": "integer", "minimum": 1 },
+        "slide": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

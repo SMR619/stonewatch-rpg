@@ -1,0 +1,37 @@
+{
+  "speakers": [
+    {
+      "id": "narrator",
+      "name": "Narrator",
+      "voice": "Placeholder: warm, older storyteller."
+    },
+    {
+      "id": "test_guard",
+      "name": "Gate Guard",
+      "voice": "Placeholder: gruff, tired soldier."
+    }
+  ],
+  "lines": [
+    {
+      "id": "test_guard_001",
+      "speaker": "test_guard",
+      "text": "Halt. The keep is closed after dark.",
+      "textHash": "17d3dc2720a17fe7",
+      "status": "script"
+    },
+    {
+      "id": "test_guard_002",
+      "speaker": "test_guard",
+      "text": "Then speak it quickly.",
+      "textHash": "de9ffaebc0d335ac",
+      "status": "script"
+    },
+    {
+      "id": "test_narr_001",
+      "speaker": "narrator",
+      "text": "The wind carries the gate shut behind you.",
+      "textHash": "255b2ae76e268ce5",
+      "status": "script"
+    }
+  ]
+}

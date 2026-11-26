@@ -1,0 +1,15 @@
+{
+  "id": "kholo_raider_4e",
+  "mode": "4e",
+  "creature": "kholo_raider",
+  "status": "placeholder",
+  "level": 3,
+  "rank": "standard",
+  "role": "skirmisher",
+  "hp": 40,
+  "initiative": 5,
+  "speed": 7,
+  "defenses": { "ac": 17, "fortitude": 15, "reflex": 16, "will": 13 },
+  "abilities": { "str": 14, "con": 12, "dex": 17, "int": 8, "wis": 12, "cha": 9 },
+  "powers": ["test_spear_jab"]
+}

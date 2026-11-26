@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/item.schema.json",
+  "title": "Item (shared, mode-neutral)",
+  "description": "What an item IS in the story. Its rules live in content/modes/<mode>/items/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "status", "category", "icon"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name": { "$ref": "common.schema.json#/$defs/displayName" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "category": { "enum": ["weapon", "armor", "shield", "implement", "neck", "head", "hands", "feet", "arms", "waist", "ring", "wondrous", "consumable", "quest", "treasure"] },
+    "description": { "$ref": "common.schema.json#/$defs/shortText" },
+    "icon": { "$ref": "common.schema.json#/$defs/assetPath" },
+    "signatureFor": {
+      "type": "string",
+      "description": "Keep building id this signature item is tied to (Part 1 heroes; Part 2 can find it)."
+    },
+    "tags": { "$ref": "common.schema.json#/$defs/tags" }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/map.schema.json",
+  "title": "Map (Tiled .tmj export)",
+  "description": "Checks the parts of a Tiled JSON map the game relies on. Tiled adds many other fields, which are allowed.",
+  "type": "object",
+  "required": ["type", "orientation", "infinite", "tilewidth", "tileheight", "width", "height", "layers", "properties"],
+  "properties": {
+    "type": { "const": "map" },
+    "orientation": { "const": "orthogonal" },
+    "infinite": { "const": false },
+    "tilewidth": { "const": 16 },
+    "tileheight": { "const": 16 },
+    "width": { "type": "integer", "minimum": 1, "maximum": 256 },
+    "height": { "type": "integer", "minimum": 1, "maximum": 256 },
+    "properties": {
+      "type": "array",
+      "description": "Custom map properties: id and chapter are required.",
+      "allOf": [
+        { "contains": { "type": "object", "required": ["name", "value"], "properties": { "name": { "const": "id" }, "value": { "$ref": "common.schema.json#/$defs/id" } } } },
+        { "contains": { "type": "object", "required": ["name", "value"], "properties": { "name": { "const": "chapter" }, "value": { "type": "string", "pattern": "^s[12]_(l\\d+|dta\\d+|[a-z0-9_]+)$" } } } }
+      ]
+    },
+    "layers": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "type": { "enum": ["tilelayer", "objectgroup", "imagelayer", "group"] }
+        }
+      },
+      "allOf": [
+        { "contains": { "type": "object", "properties": { "name": { "const": "floor" }, "type": { "const": "tilelayer" } }, "required": ["name", "type"] } },
+        { "contains": { "type": "object", "properties": { "name": { "const": "walls" }, "type": { "const": "tilelayer" } }, "required": ["name", "type"] } },
+        { "contains": { "type": "object", "properties": { "name": { "const": "markers" }, "type": { "const": "objectgroup" } }, "required": ["name", "type"] } }
+      ]
+    }
+  }
+}
