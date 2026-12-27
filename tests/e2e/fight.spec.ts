@@ -10,14 +10,15 @@ const idle = (page: Page) => page.waitForFunction(() => {
   return !!s && (!s.busy || !!s.runner.result);
 }, undefined, { timeout: 20_000 });
 
-for (const size of [{ name: 'computer', w: 1280, h: 800 }, { name: 'phone', w: 390, h: 844 }])
-  test(`the practice fight plays on a ${size.name} screen, and is kept after a reload`, async ({ page }) => {
+for (const [size, mode] of [[{ name: 'computer', w: 1280, h: 800 }, 'Draw Steel'], [{ name: 'phone', w: 390, h: 844 }, 'Draw Steel'], [{ name: 'computer', w: 1280, h: 800 }, 'D&D 5.5'], [{ name: 'phone', w: 390, h: 844 }, 'D&D 5.5']] as const)
+  test(`${mode}: the practice fight plays on a ${size.name} screen, and is kept after a reload`, async ({ page }) => {
     const problems: string[] = [];
     page.on('pageerror', (e) => problems.push(e.message));
     page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
     await page.addInitScript(() => localStorage.setItem('stonewatch-engine:settings', '{"pace":"fast"}'));
     await page.setViewportSize({ width: size.w, height: size.h });
     await page.goto('/fight.html');
+    await page.getByRole('button', { name: mode, exact: true }).click();
     await page.getByRole('button', { name: 'Start the fight' }).click();
     for (let i = 0; i < 8; i++) {
       await idle(page);

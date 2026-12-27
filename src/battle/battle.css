@@ -35,6 +35,7 @@ button:disabled { opacity: .45; cursor: default; }
 .card:not(.on) .sprite { opacity: .45; }
 .card .job { color: var(--ink); }
 .card .tick { position: absolute; top: 6px; right: 10px; font-style: normal; color: var(--gold); }
+.modes button { font-size: 22px; padding: 6px 20px; }
 .levels button { display: grid; text-align: left; flex: 1 1 220px; padding: 8px 12px; }
 .title .count { margin: 10px 0 0; color: var(--dim); }
 .start { font-size: 26px; min-height: 58px; padding: 6px 28px; margin-top: 14px; }
@@ -121,7 +122,7 @@ p.roll { position: static; transform: none; display: block; opacity: 1; backgrou
   .hero { grid-template: "s" auto "w" auto "h" auto "c" auto / 1fr; justify-items: center; padding: 3px 1px; gap: 1px; text-align: center; }
   .hero .sprite { width: 32px; height: 32px; } .hero .who small, .hero .stat, .hero .counts span:nth-child(n+2), .hero .counts small { display: none; } .hero .who b { font-size: 14px; }
   .hero .hp { width: 100%; height: 17px; } .hero .hp em { font-size: 15px; padding: 0; display: block; line-height: 17px; } .hero .counts { justify-self: center; color: var(--gold); font-size: 17px; }
-  .hero .counts span::before { content: '◆ '; font-size: 12px; }
+  .hero .counts span::before { content: '◆ '; font-size: 12px; } .hero .counts .short::before { content: ''; } .hero .counts .short small { display: inline; }
   .command { height: 300px; max-height: 44vh; padding: 6px 8px; }
   .tip { grid-area: board; margin: 6px; align-self: end; max-height: 78%; background: rgba(27, 30, 34, .96); } .tip.up { align-self: start; } .tip.full { max-height: calc(100% - 12px); }
   .head .tools { margin: 0; flex-basis: 100%; flex-wrap: nowrap; gap: 5px; } .head .tools button { flex: 0 1 auto; padding: 2px 9px; font-size: 19px; min-height: 42px; } .turn .tools button { flex: 1 1 auto; }

@@ -1,0 +1,8 @@
+{
+  "monsters": ["Goblin Minion", "Goblin Warrior", "Goblin Boss"],
+  "weapons": ["Greatsword", "Javelin", "Shortsword", "Dagger", "Shortbow", "Mace", "Quarterstaff"],
+  "armor": ["Chain Mail", "Leather Armor", "Chain Shirt", "Shield"],
+  "spells": ["Bless", "Burning Hands", "Cure Wounds", "Fire Bolt", "Guiding Bolt", "Healing Word", "Mage Armor", "Magic Missile", "Ray of Frost", "Sacred Flame", "Shield", "Shield of Faith", "Sleep"],
+  "conditions": ["Grappled", "Incapacitated", "Invisible", "Prone", "Unconscious"],
+  "masteries": ["Graze", "Nick", "Sap", "Slow", "Topple", "Vex"]
+}

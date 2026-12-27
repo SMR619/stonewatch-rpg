@@ -3,6 +3,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { validateContent } from '../../tools/content/validate';
+import { checkEncounter, validatePacks } from '../../tools/content/validate-packs';
+import yard from '../../packs/practice-yard/yard-dnd55.json';
 
 const REAL = resolve('content');
 let dirs: string[] = [];
@@ -102,5 +104,30 @@ describe('content checks', () => {
   it('reject a map with the wrong tile size', () => {
     const errors = checkWith((r) => editJson(r, 'maps/test_corridor.tmj', (d) => (d.tilewidth = 32)));
     expect(errors).toContain('maps/test_corridor.tmj: /tilewidth: must be 16');
+  });
+});
+
+describe('content packs', () => {
+  const known = new Set(['goblin_boss', 'goblin_warrior', 'goblin_minion']);
+  const broken = (edit: (e: any) => void): string[] => {
+    const e = JSON.parse(JSON.stringify(yard));
+    edit(e);
+    return checkEncounter(e, known, 'yard');
+  };
+  it('pass on the real packs', () => {
+    expect(validatePacks(resolve('.')).errors).toEqual([]);
+    expect(broken(() => undefined)).toEqual([]);
+  });
+  it('refuse any private pack file that git would publish', () => {
+    expect(validatePacks(resolve('.'), ['packs-private/some-game/pack.json']).errors[0]).toMatch(/must never be in the repository/);
+  });
+  it('name the square when someone starts in a wall, off the map or on someone else', () => {
+    expect(broken((e) => (e.foes[0].at = [0, 0]))).toEqual(['yard: goblin_boss starts at 0,0, which is wall']);
+    expect(broken((e) => (e.foes[0].at = [99, 0]))[0]).toMatch(/off the map/);
+    expect(broken((e) => (e.foes[1].at = e.foes[0].at))[0]).toMatch(/both start at/);
+  });
+  it('catch unknown monsters and crooked maps', () => {
+    expect(broken((e) => (e.foes[0].monster = 'owlbear'))[0]).toMatch(/no monster "owlbear"/);
+    expect(broken((e) => (e.map[3] += '#'))[0]).toMatch(/row 3 has 21 squares/);
   });
 });

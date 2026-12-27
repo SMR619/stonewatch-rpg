@@ -25,7 +25,6 @@ export interface FightOptions {
 
 type Turn = Extract<Decision, { kind: 'turn' }>;
 type Step = (d: Decision) => Answer | null;
-const SLOT_NAMES = { main: 'Main', maneuver: 'Maneuver', move: 'Move', free: 'Free' } as const;
 const same = (a: Pt | null | undefined, b: Pt | null | undefined): boolean => !!a && !!b && a.x === b.x && a.y === b.y;
 const pct = (n: number): string => `${Math.round(n * 100)}%`;
 
@@ -270,7 +269,7 @@ export class BattleScreen {
     const box = el(
       'div', 'sheet end',
       el('h2', '', won ? 'Victory' : r?.winner === 'draw' ? 'Nobody wins' : 'The party falls'),
-      el('p', '', won ? `The yard is yours after ${r.rounds} round${r.rounds === 1 ? '' : 's'}. ${heroes.filter((h) => !h.dead).length} of ${heroes.length} heroes are standing.` : 'The goblins hold the yard. Try another party, or lean on the Hint button.'),
+      el('p', '', won ? `${this.o.mode.won} after ${r.rounds} round${r.rounds === 1 ? '' : 's'}. ${heroes.filter((h) => !h.dead).length} of ${heroes.length} heroes are standing.` : this.o.mode.lost),
       el('div', 'row', button('go', () => this.o.onAgain(), 'Fight again'), button('', () => this.o.onLeave(), 'Change party')),
     );
     this.cover.replaceChildren(box);
@@ -357,7 +356,7 @@ export class BattleScreen {
             spriteCanvas(u.sprite),
             el('span', 'who', el('b', '', u.name), el('small', '', u.dead ? 'Fallen' : u.isTurn ? 'Acting' : u.acted ? 'Done' : '')),
             el('span', 'hp', fill, el('em', '', `${u.hp}/${u.maxHp}${u.temp ? ` +${u.temp}` : ''}`)),
-            el('span', 'counts', ...u.counters.map((c, i) => el('span', '', el('small', '', i === 0 ? c.name : (c.name[0] ?? '')), ` ${c.value}`))),
+            el('span', 'counts', ...u.counters.map((c, i) => el('span', c.name.length < 3 ? 'short' : '', el('small', '', i === 0 || c.name.length < 6 ? c.name : (c.name[0] ?? '')), ` ${c.value}`))),
             u.statuses.length ? el('span', 'stat', u.statuses.map((s) => s.name).join(', ')) : null,
           );
           card.setAttribute('aria-label', `${u.name}, ${u.hp} of ${u.maxHp}`);
@@ -417,7 +416,7 @@ export class BattleScreen {
         `act ${a.slot}${a.enabled ? '' : ' off'}${this.focusAction === i ? ' focus' : ''}`,
         () => this.useAction(a),
         el('b', '', a.name),
-        !a.enabled && a.why ? el('small', 'why', a.why) : el('small', '', `${SLOT_NAMES[a.slot]}${a.tags?.includes('uses main') ? ' (uses your main)' : ''}${a.cost ? `, ${a.cost}` : ''}`),
+        !a.enabled && a.why ? el('small', 'why', a.why) : el('small', '', `${this.o.mode.slotNames[a.slot]}${a.tags?.includes('uses main') && this.o.mode.usesMain ? ` (${this.o.mode.usesMain})` : ''}${a.cost ? `, ${a.cost}` : ''}`),
         this.device === 'keys' && i < 10 ? el('kbd', '', String((i + 1) % 10)) : null,
       );
       b.setAttribute('aria-disabled', String(!a.enabled));
@@ -699,7 +698,7 @@ export class BattleScreen {
     this.setTip(
       a.id, null,
       el('h3', '', a.name),
-      el('p', 'line', `${SLOT_NAMES[a.slot]}${a.cost ? `, ${a.cost}` : ''}${a.range ? `. ${a.range}` : ''}`),
+      el('p', 'line', `${this.o.mode.slotNames[a.slot]}${a.cost ? `, ${a.cost}` : ''}${a.range ? `. ${a.range}` : ''}`),
       a.why ? el('p', 'warn', a.why) : null,
       ...a.text.map((t) => el('p', '', t)),
       confirm ? button('go', () => this.send({ action: a.id }), 'Use it') : null,
@@ -1122,9 +1121,10 @@ export class BattleScreen {
       say();
     });
     const say = (): void => {
-      ask.textContent = this.opts.askAll ? '☑ Offer hero tokens on every hit' : '☐ Offer hero tokens on every hit';
+      ask.textContent = `${this.opts.askAll ? '☑' : '☐'} ${this.o.mode.askLabel ?? ''}`;
     };
     say();
+    ask.hidden = !this.o.mode.askLabel;
     const log = el('div', 'logcopy', ...[...this.logBox.children].slice(-60).map((c) => c.cloneNode(true)));
     this.cover.replaceChildren(
       el(

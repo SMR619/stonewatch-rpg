@@ -29,4 +29,13 @@ export interface FightMode<Setup = unknown> {
   setup(party: string[], difficulty: string): Setup;
   encounterName: string;
   howTo: string[];
+  /** What this mode calls its kinds of action. */
+  slotNames: { main: string; maneuver: string; move: string; free: string };
+  /** Said when an action uses up the big one instead. */
+  usesMain?: string;
+  /** Wording of the setting that offers small extras on every hit, if the mode has them. */
+  askLabel?: string;
+  /** Lines for the end of the fight. */
+  won: string;
+  lost: string;
 }

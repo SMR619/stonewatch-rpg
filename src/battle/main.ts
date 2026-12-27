@@ -2,12 +2,14 @@ import '@fontsource/vt323/latin-400.css';
 import '@fontsource/pixelify-sans/latin-600.css';
 import './battle.css';
 import { BattleScreen } from './BattleScreen';
+import { dnd55Fight } from './dnd55Mode';
+import { button, el } from './dom';
 import { drawSteelFight } from './drawsteelMode';
 import type { FightMode } from './modes';
 import { startScreen, type StartChoice } from './StartScreen';
-import { store } from './store';
+import { load, store } from './store';
 
-const MODES: FightMode[] = [drawSteelFight as unknown as FightMode];
+const MODES: FightMode[] = [drawSteelFight as unknown as FightMode, dnd55Fight as unknown as FightMode];
 
 const root = document.getElementById('app') ?? document.body;
 let screen: BattleScreen | null = null;
@@ -21,7 +23,13 @@ function seed(): number {
 function showStart(mode: FightMode): void {
   screen?.destroy();
   screen = null;
-  root.replaceChildren(startScreen(mode, (c) => fight(mode, c)));
+  store('mode', mode.module.id);
+  const switcher = el('div', 'row modes', ...MODES.map((m) => {
+    const b = button(m === mode ? 'on' : '', () => showStart(m), m.module.name);
+    b.setAttribute('aria-pressed', String(m === mode));
+    return b;
+  }));
+  root.replaceChildren(startScreen(mode, (c) => fight(mode, c), switcher));
   scrollTo(0, 0);
 }
 
@@ -49,7 +57,7 @@ function fight(mode: FightMode, c: StartChoice): void {
   root.replaceChildren(screen.root);
 }
 
-const first = MODES[0];
+const first = MODES.find((m) => m.module.id === load<string>('mode')) ?? MODES[0];
 if (first) showStart(first);
 
 // For automated tests.

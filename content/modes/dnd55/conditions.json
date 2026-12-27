@@ -1,0 +1,30 @@
+{
+ "note": "From SRD 5.2.1 by Wizards of the Coast LLC, CC BY 4.0. Written by tools/dnd55/import.ts: edit the picks, not this file.",
+ "items": [
+  {
+   "id": "grappled",
+   "name": "Grappled",
+   "text": "Speed 0: Your Speed is 0 and can't increase. Attacks Affected: You have Disadvantage on attack rolls against any target other than the grappler. Movable: The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+  },
+  {
+   "id": "incapacitated",
+   "name": "Incapacitated",
+   "text": "Inactive: You can't take any action, Bonus Action, or Reaction. No Concentration: Your Concentration is broken. Speechless: You can't speak. Surprised: If you're Incapacitated when you roll Initiative, you have Disadvantage on the roll."
+  },
+  {
+   "id": "invisible",
+   "name": "Invisible",
+   "text": "Surprise: If you're Invisible when you roll Initiative, you have Advantage on the roll. Concealed: You aren't affected by any effect that requires its target to be seen unless the effect's creator can somehow see you. Any equipment you are wearing or carrying is also concealed. Attacks Affected: Attack rolls against you have Disadvantage, and your attack rolls have Advantage. If a creature can somehow see you, you don't gain this benefit against that creature."
+  },
+  {
+   "id": "prone",
+   "name": "Prone",
+   "text": "Restricted Movement: Your only movement options are to crawl or to spend an amount of movement equal to half your Speed (round down) to right yourself and thereby end the condition. If your Speed is 0, you can't right yourself. Attacks Affected: You have Disadvantage on attack rolls. An attack roll against you has Advantage if the attacker is within 5 feet of you. Otherwise, that attack roll has Disadvantage."
+  },
+  {
+   "id": "unconscious",
+   "name": "Unconscious",
+   "text": "Inert: You have the Incapacitated and Prone conditions, and you drop whatever you're holding. When this condition ends, you remain Prone. Speed 0: Your Speed is 0 and can't increase. Attacks Affected: Attack rolls against you have Advantage. Saving Throws Affected: You automatically fail Strength and Dexterity saving throws. Automatic Critical Hits: Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you. Unaware: You're unaware of your surroundings."
+  }
+ ]
+}

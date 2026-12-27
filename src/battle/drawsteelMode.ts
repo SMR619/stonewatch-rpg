@@ -26,6 +26,11 @@ export const drawSteelFight: FightMode<DrawSteelSetup> = {
   ],
   setup: (party, difficulty) => ({ encounter: yard as unknown as Encounter, heroes: party, threat: difficulty === 'hard' ? 2 : 0 }),
   encounterName: yard.name,
+  slotNames: { main: 'Main', maneuver: 'Maneuver', move: 'Move', free: 'Free' },
+  usesMain: 'uses your main',
+  askLabel: 'Offer hero tokens on every hit',
+  won: 'The yard is yours',
+  lost: 'The goblins hold the yard. Try another party, or lean on the Hint button.',
   howTo: [
     'Each turn a hero gets one move, one maneuver and one main action, in any order.',
     'Click a blue square to walk there. Click an enemy to attack it; the hero walks into reach first if needed.',

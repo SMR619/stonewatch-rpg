@@ -1,0 +1,29 @@
+{
+ "note": "From SRD 5.2.1 by Wizards of the Coast LLC, CC BY 4.0. Written by tools/dnd55/import.ts: edit the picks, not this file.",
+ "items": [
+  {
+   "id": "chain_mail",
+   "name": "Chain Mail",
+   "ac": 16,
+   "kind": "heavy"
+  },
+  {
+   "id": "leather_armor",
+   "name": "Leather Armor",
+   "ac": 11,
+   "kind": "light"
+  },
+  {
+   "id": "chain_shirt",
+   "name": "Chain Shirt",
+   "ac": 13,
+   "kind": "medium"
+  },
+  {
+   "id": "shield",
+   "name": "Shield",
+   "ac": 2,
+   "kind": "shield"
+  }
+ ]
+}

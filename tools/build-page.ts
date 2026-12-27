@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { build, type Rollup } from 'vite';
 
 const ABOUT =
-  'Practice Yard: a small turn-based tactics fight on a top-down pixel grid, in the style of the old Gold Box games. Pick a party of 4 to 6 heroes and fight goblins with Draw Steel rules. Works with mouse, touch, keyboard and gamepad, and remembers your place.';
+  'Practice Yard: a small turn-based tactics fight on a top-down pixel grid, in the style of the old Gold Box games. Pick a party of 4 to 6 heroes and fight goblins with Draw Steel rules, or take four ready-made heroes through it with D&D 5.5 rules. Works with mouse, touch, keyboard and gamepad, and remembers your place.';
 
 const out = (await build({
   configFile: false,
@@ -23,7 +23,7 @@ for (const f of out.output) {
   else if (!f.fileName.endsWith('.html')) throw new Error(`${f.fileName} was not packed into the page`);
 }
 const html = readFileSync('fight.html', 'utf8')
-  .replace('</title>', () => `</title>\n    <meta name="claude:search" content="${ABOUT}" />\n    <style>${css}</style>`)
+  .replace('</title>', () => `</title>\n    <meta name="claude:search" content="${ABOUT.replaceAll('&', '&amp;')}" />\n    <style>${css}</style>`)
   .replace(/<script type="module" src="[^"]*"><\/script>/, () => `<script type="module">${js.replaceAll('</script', '<\\/script')}</script>`);
 rmSync('dist-page', { recursive: true, force: true });
 mkdirSync('dist-page');

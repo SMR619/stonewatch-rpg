@@ -1,0 +1,42 @@
+{
+  "note": "Four ready-made level 2 heroes for testing. Standard array, a +2/+1 background and starting gear, all from SRD 5.2.1.",
+  "items": [
+    {
+      "id": "fighter", "name": "Gorrath", "species": "Orc", "class": "Fighter", "level": 2, "hitDie": 10, "sprite": "hero_fury", "sizeCode": "M",
+      "scores": { "str": 17, "dex": 13, "con": 15, "int": 8, "wis": 12, "cha": 10 }, "saves": ["str", "con"],
+      "armor": "chain_mail", "shield": false, "weapons": ["greatsword", "javelin"], "masteries": ["graze", "slow"], "stealth": 0,
+      "features": ["defense", "second_wind", "action_surge", "adrenaline_rush", "relentless_endurance"], "uses": { "second_wind": 2, "action_surge": 1, "adrenaline_rush": 2, "relentless_endurance": 1 }, "spells": [], "slots": 0
+    },
+    {
+      "id": "rogue", "name": "Tansy", "species": "Halfling", "class": "Rogue", "level": 2, "hitDie": 8, "sprite": "hero_shadow", "sizeCode": "S",
+      "scores": { "str": 8, "dex": 17, "con": 15, "int": 12, "wis": 13, "cha": 10 }, "saves": ["dex", "int"],
+      "armor": "leather_armor", "shield": false, "weapons": ["shortsword", "shortbow", "dagger"], "masteries": ["vex", "nick"], "stealth": 4,
+      "features": ["sneak_attack", "cunning_action", "luck"], "uses": {}, "spells": [], "slots": 0
+    },
+    {
+      "id": "cleric", "name": "Hedda", "species": "Dwarf", "class": "Cleric", "level": 2, "hitDie": 8, "sprite": "hero_tactician", "sizeCode": "M",
+      "scores": { "str": 13, "dex": 12, "con": 15, "int": 8, "wis": 17, "cha": 10 }, "saves": ["wis", "cha"], "casting": "wis",
+      "armor": "chain_shirt", "shield": true, "weapons": ["mace"], "masteries": [], "stealth": 0,
+      "features": ["dwarven_toughness", "divine_spark"], "uses": { "divine_spark": 2 }, "spells": ["sacred_flame", "guiding_bolt", "healing_word", "cure_wounds", "bless", "shield_of_faith"], "slots": 3
+    },
+    {
+      "id": "wizard", "name": "Ilvane", "species": "Elf", "class": "Wizard", "level": 2, "hitDie": 6, "sprite": "hero_elementalist", "sizeCode": "M",
+      "scores": { "str": 8, "dex": 15, "con": 14, "int": 17, "wis": 12, "cha": 10 }, "saves": ["int", "wis"], "casting": "int",
+      "armor": null, "shield": false, "weapons": ["dagger"], "masteries": [], "stealth": 0,
+      "features": ["mage_armor"], "uses": {}, "spells": ["fire_bolt", "ray_of_frost", "magic_missile", "burning_hands", "sleep", "shield"], "slots": 2
+    }
+  ],
+  "features": {
+    "defense": { "name": "Defense", "text": "+1 Armor Class while wearing armor." },
+    "second_wind": { "name": "Second Wind", "text": "Bonus action: regain 1d10 plus your Fighter level in Hit Points. Twice between long rests." },
+    "action_surge": { "name": "Action Surge", "text": "Take one more action this turn, but not a Magic action. Once between rests." },
+    "adrenaline_rush": { "name": "Adrenaline Rush", "text": "Dash as a bonus action and gain temporary Hit Points equal to your Proficiency Bonus. Twice between rests." },
+    "relentless_endurance": { "name": "Relentless Endurance", "text": "The first time you would drop to 0 Hit Points, you drop to 1 instead." },
+    "sneak_attack": { "name": "Sneak Attack", "text": "Once per turn, +1d6 damage with a finesse or ranged weapon if you have Advantage, or if an ally is next to the target and you don't have Disadvantage." },
+    "cunning_action": { "name": "Cunning Action", "text": "Dash, Disengage or Hide as a bonus action." },
+    "luck": { "name": "Luck", "text": "When you roll a 1 on a d20 test, you reroll it." },
+    "dwarven_toughness": { "name": "Dwarven Toughness", "text": "+1 Hit Point for each level." },
+    "divine_spark": { "name": "Divine Spark", "text": "Channel Divinity, twice between rests: 1d8 plus your Wisdom modifier, to heal another creature or to harm it (Constitution save for half)." },
+    "mage_armor": { "name": "Mage Armor", "text": "Already cast today, which used one spell slot: Armor Class 13 plus Dexterity." }
+  }
+}
