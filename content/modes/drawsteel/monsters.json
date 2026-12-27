@@ -1,0 +1,860 @@
+{
+ "items": [
+  {
+   "id": "goblin_warrior",
+   "name": "Goblin Warrior",
+   "level": 1,
+   "organization": "Horde",
+   "role": "Harrier",
+   "ev": 3,
+   "keywords": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "size": "1S",
+   "speed": 6,
+   "movement": [
+    "climb"
+   ],
+   "stamina": 15,
+   "stability": 0,
+   "freeStrike": 1,
+   "chars": {
+    "M": -2,
+    "A": 2,
+    "R": 0,
+    "I": 0,
+    "P": -1
+   },
+   "immunities": {},
+   "weaknesses": {},
+   "abilities": [
+    {
+     "id": "spear_charge",
+     "name": "Spear Charge",
+     "action": "main",
+     "signature": true,
+     "keywords": [
+      "Charge",
+      "Melee",
+      "Strike",
+      "Weapon"
+     ],
+     "distance": {
+      "melee": 1
+     },
+     "distanceText": "Melee 1",
+     "target": {
+      "who": "creature",
+      "count": 1
+     },
+     "targetText": "One creature or object",
+     "effects": [],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-warrior#spear_charge",
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 3
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 4
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 5
+        }
+       ]
+      ],
+      "text": [
+       "3 damage",
+       "4 damage",
+       "5 damage"
+      ]
+     }
+    },
+    {
+     "id": "bury_the_point",
+     "name": "Bury the Point",
+     "action": "main",
+     "signature": false,
+     "keywords": [
+      "Melee",
+      "Strike",
+      "Weapon"
+     ],
+     "distance": {
+      "melee": 1
+     },
+     "distanceText": "Melee 1",
+     "target": {
+      "who": "creature",
+      "count": 1
+     },
+     "targetText": "One creature",
+     "effects": [],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-warrior#bury_the_point",
+     "cost": 2,
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 5
+        },
+        {
+         "k": "cond",
+         "ids": [
+          "bleeding"
+         ],
+         "ends": "save",
+         "pot": {
+          "char": "M",
+          "value": 0
+         }
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 6
+        },
+        {
+         "k": "cond",
+         "ids": [
+          "bleeding"
+         ],
+         "ends": "save",
+         "pot": {
+          "char": "M",
+          "value": 1
+         }
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 7
+        },
+        {
+         "k": "cond",
+         "ids": [
+          "bleeding"
+         ],
+         "ends": "save",
+         "pot": {
+          "char": "M",
+          "value": 2
+         }
+        }
+       ]
+      ],
+      "text": [
+       "5 damage; M < 0 bleeding (save ends)",
+       "6 damage; M < 1 bleeding (save ends)",
+       "7 damage; M < 2 bleeding (save ends)"
+      ]
+     }
+    }
+   ],
+   "traits": [
+    {
+     "name": "Crafty",
+     "text": "The warrior doesn't provoke opportunity attacks by moving."
+    }
+   ],
+   "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-warrior"
+  },
+  {
+   "id": "goblin_sniper",
+   "name": "Goblin Sniper",
+   "level": 1,
+   "organization": "Minion",
+   "role": "Artillery",
+   "ev": 3,
+   "keywords": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "size": "1S",
+   "speed": 5,
+   "movement": [
+    "climb"
+   ],
+   "stamina": 3,
+   "stability": 0,
+   "freeStrike": 2,
+   "chars": {
+    "M": -2,
+    "A": 2,
+    "R": 0,
+    "I": 0,
+    "P": -1
+   },
+   "immunities": {},
+   "weaknesses": {},
+   "abilities": [
+    {
+     "id": "bow",
+     "name": "Bow",
+     "action": "main",
+     "signature": true,
+     "keywords": [
+      "Ranged",
+      "Strike",
+      "Weapon"
+     ],
+     "distance": {
+      "ranged": 10
+     },
+     "distanceText": "Ranged 10",
+     "target": {
+      "who": "creature",
+      "count": "perMinion"
+     },
+     "targetText": "One creature or object per minion",
+     "effects": [
+      {
+       "text": "If the sniper doesn't use a move action this turn, this ability gains an edge."
+      }
+     ],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-sniper#bow",
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 4
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 5
+        }
+       ]
+      ],
+      "text": [
+       "2 damage",
+       "4 damage",
+       "5 damage"
+      ]
+     }
+    }
+   ],
+   "traits": [
+    {
+     "name": "Crafty",
+     "text": "The sniper doesn't provoke opportunity attacks by moving."
+    }
+   ],
+   "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-sniper",
+   "withCaptain": "+5 bonus to ranged distance"
+  },
+  {
+   "id": "goblin_spinecleaver",
+   "name": "Goblin Spinecleaver",
+   "level": 1,
+   "organization": "Minion",
+   "role": "Brute",
+   "ev": 3,
+   "keywords": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "size": "1S",
+   "speed": 5,
+   "movement": [
+    "climb"
+   ],
+   "stamina": 5,
+   "stability": 0,
+   "freeStrike": 2,
+   "chars": {
+    "M": 2,
+    "A": 0,
+    "R": 0,
+    "I": 0,
+    "P": -1
+   },
+   "immunities": {},
+   "weaknesses": {},
+   "abilities": [
+    {
+     "id": "axe",
+     "name": "Axe",
+     "action": "main",
+     "signature": true,
+     "keywords": [
+      "Melee",
+      "Strike",
+      "Weapon"
+     ],
+     "distance": {
+      "melee": 1
+     },
+     "distanceText": "Melee 1",
+     "target": {
+      "who": "creature",
+      "count": "perMinion"
+     },
+     "targetText": "One creature or object per minion",
+     "effects": [],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-spinecleaver#axe",
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 2
+        },
+        {
+         "k": "move",
+         "how": "push",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 4
+        },
+        {
+         "k": "move",
+         "how": "push",
+         "n": 3
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 5
+        },
+        {
+         "k": "move",
+         "how": "push",
+         "n": 4
+        }
+       ]
+      ],
+      "text": [
+       "2 damage; push 1",
+       "4 damage; push 3",
+       "5 damage; push 4"
+      ]
+     }
+    }
+   ],
+   "traits": [
+    {
+     "name": "Crafty",
+     "text": "The spinecleaver doesn't provoke opportunity attacks by moving."
+    }
+   ],
+   "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-spinecleaver",
+   "withCaptain": "+1 damage bonus to strikes"
+  },
+  {
+   "id": "goblin_cursespitter",
+   "name": "Goblin Cursespitter",
+   "level": 1,
+   "organization": "Horde",
+   "role": "Hexer",
+   "ev": 3,
+   "keywords": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "size": "1S",
+   "speed": 5,
+   "movement": [
+    "climb"
+   ],
+   "stamina": 10,
+   "stability": 0,
+   "freeStrike": 1,
+   "chars": {
+    "M": -2,
+    "A": 1,
+    "R": 0,
+    "I": 2,
+    "P": 0
+   },
+   "immunities": {},
+   "weaknesses": {},
+   "abilities": [
+    {
+     "id": "eye_of_surlach",
+     "name": "Eye of Surlach",
+     "action": "main",
+     "signature": true,
+     "keywords": [
+      "Magic",
+      "Ranged",
+      "Strike"
+     ],
+     "distance": {
+      "ranged": 15
+     },
+     "distanceText": "Ranged 15",
+     "target": {
+      "who": "creature",
+      "count": 1
+     },
+     "targetText": "One creature",
+     "effects": [],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-cursespitter#eye_of_surlach",
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 3,
+         "types": [
+          "corruption"
+         ]
+        },
+        {
+         "k": "cond",
+         "ids": [
+          "weakened"
+         ],
+         "ends": "save",
+         "pot": {
+          "char": "I",
+          "value": 0
+         }
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 4,
+         "types": [
+          "corruption"
+         ]
+        },
+        {
+         "k": "cond",
+         "ids": [
+          "weakened"
+         ],
+         "ends": "save",
+         "pot": {
+          "char": "I",
+          "value": 1
+         }
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 5,
+         "types": [
+          "corruption"
+         ]
+        },
+        {
+         "k": "cond",
+         "ids": [
+          "weakened"
+         ],
+         "ends": "save",
+         "pot": {
+          "char": "I",
+          "value": 2
+         }
+        }
+       ]
+      ],
+      "text": [
+       "3 corruption damage; I < 0 weakened (save ends)",
+       "4 corruption damage; I < 1 weakened (save ends)",
+       "5 corruption damage; I < 2 weakened (save ends)"
+      ]
+     }
+    },
+    {
+     "id": "dizzying_hex",
+     "name": "Dizzying Hex",
+     "action": "maneuver",
+     "signature": false,
+     "keywords": [
+      "Magic",
+      "Ranged",
+      "Strike"
+     ],
+     "distance": {
+      "ranged": 10
+     },
+     "distanceText": "Ranged 10",
+     "target": {
+      "who": "creature",
+      "count": 1
+     },
+     "targetText": "One creature",
+     "effects": [],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-cursespitter#dizzying_hex",
+     "cost": 1,
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "cond",
+         "ids": [
+          "prone"
+         ],
+         "ends": "stays",
+         "pot": {
+          "char": "I",
+          "value": 0
+         }
+        }
+       ],
+       [
+        {
+         "k": "cond",
+         "ids": [
+          "prone"
+         ],
+         "ends": "eot",
+         "cantStand": true,
+         "pot": {
+          "char": "I",
+          "value": 1
+         }
+        }
+       ],
+       [
+        {
+         "k": "cond",
+         "ids": [
+          "prone"
+         ],
+         "ends": "stays"
+        },
+        {
+         "k": "cond",
+         "ids": [],
+         "ends": "save",
+         "cantStand": true,
+         "pot": {
+          "char": "I",
+          "value": 2
+         }
+        }
+       ]
+      ],
+      "text": [
+       "I < 0 prone",
+       "I < 1 prone and can't stand (EoT)",
+       "Prone; I < 2 can't stand (save ends)"
+      ]
+     }
+    }
+   ],
+   "traits": [
+    {
+     "name": "Crafty",
+     "text": "The cursespitter doesn't provoke opportunity attacks by moving."
+    }
+   ],
+   "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-cursespitter"
+  },
+  {
+   "id": "goblin_stinker",
+   "name": "Goblin Stinker",
+   "level": 1,
+   "organization": "Horde",
+   "role": "Controller",
+   "ev": 3,
+   "keywords": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "size": "1S",
+   "speed": 5,
+   "movement": [
+    "climb"
+   ],
+   "stamina": 10,
+   "stability": 0,
+   "freeStrike": 1,
+   "chars": {
+    "M": -2,
+    "A": 1,
+    "R": 0,
+    "I": 0,
+    "P": 2
+   },
+   "immunities": {},
+   "weaknesses": {},
+   "abilities": [
+    {
+     "id": "toxic_winds",
+     "name": "Toxic Winds",
+     "action": "main",
+     "signature": true,
+     "keywords": [
+      "Area",
+      "Magic",
+      "Ranged"
+     ],
+     "distance": {
+      "cube": {
+       "size": 3,
+       "within": 15
+      }
+     },
+     "distanceText": "3 cube within 15",
+     "target": {
+      "who": "enemy",
+      "count": "each"
+     },
+     "targetText": "Each enemy in the area",
+     "effects": [
+      {
+       "text": "For each Malice spent, one target can be force moved 1 additional square.",
+       "cost": "1+ Malice"
+      }
+     ],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-stinker#toxic_winds",
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 1,
+         "types": [
+          "poison"
+         ]
+        },
+        {
+         "k": "move",
+         "how": "slide",
+         "n": 1
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 2,
+         "types": [
+          "poison"
+         ]
+        },
+        {
+         "k": "move",
+         "how": "slide",
+         "n": 2
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 3,
+         "types": [
+          "poison"
+         ]
+        },
+        {
+         "k": "move",
+         "how": "slide",
+         "n": 3
+        }
+       ]
+      ],
+      "text": [
+       "1 poison damage; slide 1",
+       "2 poison damage; slide 2",
+       "3 poison damage; slide 3"
+      ]
+     }
+    },
+    {
+     "id": "swamp_gas",
+     "name": "Swamp Gas",
+     "action": "maneuver",
+     "signature": false,
+     "keywords": [
+      "Area",
+      "Magic",
+      "Ranged"
+     ],
+     "distance": {
+      "cube": {
+       "size": 3,
+       "within": 10
+      }
+     },
+     "distanceText": "3 cube within 10",
+     "target": {
+      "who": "special",
+      "count": 1
+     },
+     "targetText": "Special",
+     "effects": [
+      {
+       "text": "The area is filled with a green haze that lasts until the start of the stinker's next turn or until the stinker is reduced to 0 Stamina, and which can't be dispersed by wind. The area is difficult terrain for non-goblins, and each non-goblin who moves in the area takes 2 poison damage for each square moved."
+      }
+     ],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-stinker#swamp_gas"
+    }
+   ],
+   "traits": [
+    {
+     "name": "Crafty",
+     "text": "The stinker doesn't provoke opportunity attacks by moving."
+    }
+   ],
+   "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-stinker"
+  },
+  {
+   "id": "goblin_underboss",
+   "name": "Goblin Underboss",
+   "level": 1,
+   "organization": "Horde",
+   "role": "Support",
+   "ev": 3,
+   "keywords": [
+    "Goblin",
+    "Humanoid"
+   ],
+   "size": "1S",
+   "speed": 5,
+   "movement": [
+    "climb"
+   ],
+   "stamina": 15,
+   "stability": 0,
+   "freeStrike": 1,
+   "chars": {
+    "M": -1,
+    "A": 2,
+    "R": 0,
+    "I": 0,
+    "P": 1
+   },
+   "immunities": {},
+   "weaknesses": {},
+   "abilities": [
+    {
+     "id": "swordplay",
+     "name": "Swordplay",
+     "action": "main",
+     "signature": true,
+     "keywords": [
+      "Melee",
+      "Strike",
+      "Weapon"
+     ],
+     "distance": {
+      "melee": 1
+     },
+     "distanceText": "Melee 1",
+     "target": {
+      "who": "creature",
+      "count": 1
+     },
+     "targetText": "One creature or object",
+     "effects": [
+      {
+       "text": "One ally adjacent to the target can make a free strike against them."
+      }
+     ],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-underboss#swordplay",
+     "roll": {
+      "chars": [],
+      "flat": 2,
+      "tiers": [
+       [
+        {
+         "k": "damage",
+         "n": 3
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 4
+        }
+       ],
+       [
+        {
+         "k": "damage",
+         "n": 5
+        }
+       ]
+      ],
+      "text": [
+       "3 damage",
+       "4 damage",
+       "5 damage"
+      ]
+     }
+    },
+    {
+     "id": "get_reckless",
+     "name": "Get Reckless!",
+     "action": "maneuver",
+     "signature": false,
+     "keywords": [
+      "Area"
+     ],
+     "distance": {
+      "burst": 5
+     },
+     "distanceText": "5 burst",
+     "target": {
+      "who": "ally",
+      "count": "each"
+     },
+     "targetText": "Each ally in the area",
+     "effects": [
+      {
+       "text": "Until the start of the underboss's next turn, each target gains an edge on strikes, and any strike made against a target gains an edge."
+      },
+      {
+       "text": "Strikes made against targets no longer gain an edge.",
+       "cost": "2 Malice"
+      }
+     ],
+     "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-underboss#get_reckless"
+    }
+   ],
+   "traits": [
+    {
+     "name": "Crafty",
+     "text": "The underboss doesn't provoke opportunity attacks by moving."
+    }
+   ],
+   "source": "mcdm.monsters.v1/monster.goblin.statblock/goblin-underboss"
+  }
+ ]
+}

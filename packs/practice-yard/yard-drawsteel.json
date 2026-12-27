@@ -1,0 +1,31 @@
+{
+  "id": "yard_drawsteel",
+  "name": "Trouble in the Practice Yard",
+  "intro": "Goblins have climbed the wall of the old practice yard. Draw steel!",
+  "theme": "yard",
+  "map": [
+    "####################",
+    "#......##......,...#",
+    "#..c...##..o.......#",
+    "#..c.........,,..c.#",
+    "#......,.....,...c.#",
+    "#...o......##......#",
+    "#..........##...o..#",
+    "#.....,,...........#",
+    "#..c..,......o.....#",
+    "#..c........,,..cc.#",
+    "#......##....,.....#",
+    "####################"
+  ],
+  "legend": { "#": "wall", "o": "wall", "c": "low", ",": "difficult", ".": "floor" },
+  "look": { "#": "stone wall", "o": "pillar", "c": "crates", ",": "rubble", ".": "flagstones" },
+  "heroStarts": [[4, 4], [5, 6], [2, 5], [4, 8], [2, 7], [5, 3]],
+  "groups": [
+    { "id": "vanguard", "members": [{ "monster": "goblin_warrior", "at": [12, 3] }, { "monster": "goblin_warrior", "at": [12, 8] }] },
+    { "id": "choppers", "members": [{ "squad": "goblin_spinecleaver", "label": "Red spinecleavers", "at": [[14, 5], [15, 7], [14, 9], [15, 3]] }, { "monster": "goblin_cursespitter", "at": [17, 7] }] },
+    { "id": "archers", "members": [{ "squad": "goblin_sniper", "label": "Blue snipers", "at": [[18, 1], [18, 4], [18, 8], [17, 10]], "captain": { "monster": "goblin_underboss", "at": [16, 5] } }] },
+    { "id": "stink", "members": [{ "monster": "goblin_stinker", "at": [17, 2] }, { "monster": "goblin_warrior", "at": [13, 1] }] },
+    { "id": "late", "minParty": 5, "members": [{ "monster": "goblin_warrior", "at": [15, 10] }, { "monster": "goblin_warrior", "at": [14, 2] }] },
+    { "id": "later", "minParty": 6, "members": [{ "monster": "goblin_warrior", "at": [18, 6] }, { "monster": "goblin_cursespitter", "at": [18, 9] }] }
+  ]
+}

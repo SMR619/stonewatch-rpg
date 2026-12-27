@@ -1,0 +1,83 @@
+{
+ "items": [
+  {
+   "id": "tactician", "name": "Dazran", "classId": "tactician", "className": "Tactician", "subclass": "Vanguard", "ancestry": "Dwarf", "level": 1,
+   "sprite": "hero_tactician", "size": "1M", "chars": { "M": 2, "A": 1, "R": 2, "I": 1, "P": -1 }, "baseSpeed": 5, "classStamina": 21, "recoveries": 10, "resource": "focus",
+   "kits": ["shining_armor", "sniper"],
+   "abilities": ["inspiring_strike", "hammer_and_anvil", "strike_now", "mark", "parry"],
+   "features": [
+    { "id": "focus", "name": "Focus", "text": "Gain 2 focus at the start of each of your turns. Gain 1 more the first time each round anyone damages a creature you marked, and the first time each round an ally within 10 squares uses a heroic ability." },
+    { "id": "grounded", "name": "Grounded", "text": "+1 stability.", "stability": 1 },
+    { "id": "spark_off_your_skin", "name": "Spark Off Your Skin", "text": "+6 Stamina.", "stamina": 6 }
+   ]
+  },
+  {
+   "id": "fury", "name": "Khorva", "classId": "fury", "className": "Fury", "subclass": "Berserker", "ancestry": "Orc", "level": 1,
+   "sprite": "hero_fury", "size": "1M", "chars": { "M": 2, "A": 2, "R": -1, "I": 1, "P": 1 }, "baseSpeed": 5, "classStamina": 21, "recoveries": 10, "resource": "ferocity",
+   "kits": ["panther"],
+   "abilities": ["to_the_death", "back", "blood_for_blood", "lines_of_force"],
+   "features": [
+    { "id": "ferocity", "name": "Ferocity", "text": "Gain 1d3 ferocity at the start of each of your turns. Gain 1 more the first time each round you take damage, and 1d3 the first time in a fight you become winded or dying." },
+    { "id": "growing_ferocity", "name": "Growing Ferocity", "text": "With 2 ferocity, your Knockback pushes 2 squares farther. With 4, the first push of your turn gives you a surge. With 6, you have an edge on Knockback." },
+    { "id": "primordial_strength", "name": "Primordial Strength", "text": "When you push a creature into an object, it takes 2 extra damage." },
+    { "id": "grounded", "name": "Grounded", "text": "+1 stability.", "stability": 1 },
+    { "id": "glowing_recovery", "name": "Glowing Recovery", "text": "When you Catch Breath, you can spend as many Recoveries as you like." },
+    { "id": "relentless", "name": "Relentless", "text": "When a creature's damage leaves you dying, you can make a free strike against any creature. If that drops it, you can spend a Recovery." }
+   ]
+  },
+  {
+   "id": "conduit", "name": "Maerwyn", "classId": "conduit", "className": "Conduit", "subclass": "Life and War", "ancestry": "Human", "level": 1,
+   "sprite": "hero_conduit", "size": "1M", "chars": { "M": 1, "A": 0, "R": 0, "I": 2, "P": 2 }, "baseSpeed": 5, "classStamina": 18, "recoveries": 8, "resource": "piety",
+   "kits": [],
+   "abilities": ["blessed_light", "staggering_curse", "ray_of_wrath", "violence_will_not_aid_thee", "curse_of_terror", "healing_grace", "word_of_guidance"],
+   "features": [
+    { "id": "piety", "name": "Piety", "text": "Gain 1d3 piety at the start of each of your turns. You can pray first: a 1 gives 1 extra piety but hurts you, a 2 gives 1 extra, a 3 gives 2 extra and a domain blessing." },
+    { "id": "domain_life", "name": "Life domain", "text": "Gain 2 piety the first time in a fight that a creature within 10 squares regains Stamina." },
+    { "id": "domain_war", "name": "War domain", "text": "Gain 2 piety the first time in a fight that a creature within 10 squares takes more than 11 damage in one turn." },
+    { "id": "prayer_of_distance", "name": "Prayer of Distance", "text": "Your ranged magic abilities reach 2 squares farther." },
+    { "id": "bastion_ward", "name": "Bastion Ward", "text": "+1 to saving throws." },
+    { "id": "perseverance", "name": "Perseverance", "text": "When you are slowed, your speed becomes 3 instead of 2." },
+    { "id": "staying_power", "name": "Staying Power", "text": "+2 Recoveries.", "recoveries": 2 }
+   ]
+  },
+  {
+   "id": "shadow", "name": "Tywso", "classId": "shadow", "className": "Shadow", "subclass": "College of Black Ash", "ancestry": "Wode Elf", "level": 1,
+   "sprite": "hero_shadow", "size": "1M", "chars": { "M": -1, "A": 2, "R": 1, "I": 2, "P": 1 }, "baseSpeed": 5, "classStamina": 18, "recoveries": 8, "resource": "insight",
+   "kits": ["cloak_and_dagger"],
+   "abilities": ["teamwork_has_its_place", "get_in_get_out", "coup_de_grace", "black_ash_teleport", "in_all_this_confusion", "hesitation_is_weakness"],
+   "features": [
+    { "id": "insight", "name": "Insight", "text": "Gain 1d3 insight at the start of each of your turns. Gain 1 more the first time each round you deal damage with a surge. A heroic ability with a power roll costs 1 less insight if you have an edge on it." },
+    { "id": "swift", "name": "Swift", "text": "Your speed starts at 6.", "speed": 1 },
+    { "id": "otherworldly_grace", "name": "Otherworldly Grace", "text": "You succeed on saving throws on a 5 or higher." }
+   ]
+  },
+  {
+   "id": "elementalist", "name": "Bellamy", "classId": "elementalist", "className": "Elementalist", "subclass": "Fire", "ancestry": "Polder", "level": 1,
+   "sprite": "hero_elementalist", "size": "1S", "chars": { "M": 0, "A": 1, "R": 2, "I": 0, "P": 2 }, "baseSpeed": 5, "classStamina": 18, "recoveries": 8, "resource": "essence",
+   "kits": [],
+   "abilities": ["bifurcated_incineration", "viscous_fire", "hurl_element", "the_flesh_a_crucible", "conflagration", "practical_magic", "explosive_assistance"],
+   "features": [
+    { "id": "essence", "name": "Essence", "text": "Gain 2 essence at the start of each of your turns. Gain 1 more the first time each round you or a creature within 10 squares takes damage that has a type other than holy." },
+    { "id": "persistent_magic", "name": "Persistent Magic", "text": "You can keep some spells going. Each one lowers the essence you gain at the start of your turn. Taking 10 or more damage in one turn ends them." },
+    { "id": "acolyte_of_fire", "name": "Acolyte of Fire", "text": "Your fire magic deals 1 extra damage." },
+    { "id": "enchantment_of_destruction", "name": "Enchantment of Destruction", "text": "Your magic abilities deal 1 extra damage." },
+    { "id": "ward_of_surprising_reactivity", "name": "Ward of Surprising Reactivity", "text": "When an adjacent creature damages you, you can push it up to 4 squares." },
+    { "id": "corruption_immunity", "name": "Corruption Immunity", "text": "You take 3 less corruption damage." },
+    { "id": "fearless", "name": "Fearless", "text": "You can't be frightened." },
+    { "id": "graceful_retreat", "name": "Graceful Retreat", "text": "When you Disengage, you shift 1 square farther.", "disengage": 1 }
+   ]
+  },
+  {
+   "id": "censor", "name": "Moriel", "classId": "censor", "className": "Censor", "subclass": "Paragon", "ancestry": "Devil", "level": 1,
+   "sprite": "hero_censor", "size": "1M", "chars": { "M": 2, "A": 1, "R": -1, "I": 1, "P": 2 }, "baseSpeed": 5, "classStamina": 21, "recoveries": 12, "resource": "wrath",
+   "kits": ["warrior_priest"],
+   "abilities": ["your_allies_cannot_save_you", "the_gods_punish_and_defend", "purifying_fire", "judgment", "my_life_for_yours"],
+   "features": [
+    { "id": "wrath", "name": "Wrath", "text": "Gain 2 wrath at the start of each of your turns. Gain 1 more the first time each round a creature you judged damages you, and the first time each round you damage it." },
+    { "id": "paragon", "name": "Paragon", "text": "The first time on a turn you judge a creature, you can pull it up to 4 squares toward you." },
+    { "id": "beast_legs", "name": "Beast Legs", "text": "Your speed starts at 6.", "speed": 1 },
+    { "id": "impressive_horns", "name": "Impressive Horns", "text": "You succeed on saving throws on a 5 or higher." }
+   ]
+  }
+ ]
+}

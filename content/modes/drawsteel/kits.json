@@ -1,0 +1,497 @@
+{
+ "items": [
+  {
+   "id": "shining_armor",
+   "name": "Shining Armor",
+   "equipment": "You wear heavy armor and wield a shield and a medium weapon.",
+   "stamina": 12,
+   "speed": 0,
+   "stability": 1,
+   "disengage": 0,
+   "meleeDamage": [
+    2,
+    2,
+    2
+   ],
+   "rangedDamage": [
+    0,
+    0,
+    0
+   ],
+   "meleeDistance": 0,
+   "rangedDistance": 0,
+   "signature": {
+    "id": "protective_attack",
+    "name": "Protective Attack",
+    "action": "main",
+    "signature": true,
+    "keywords": [
+     "Melee",
+     "Strike",
+     "Weapon"
+    ],
+    "distance": {
+     "melee": 1
+    },
+    "distanceText": "Melee 1",
+    "target": {
+     "who": "creature",
+     "count": 1
+    },
+    "targetText": "One creature",
+    "effects": [
+     {
+      "text": "The target is taunted until the end of their next turn."
+     }
+    ],
+    "source": "mcdm.heroes.v1/kit/shining-armor#signature",
+    "flavor": "The strength of your assault makes it impossible for your foe to ignore you.",
+    "roll": {
+     "chars": [
+      "M",
+      "A"
+     ],
+     "tiers": [
+      [
+       {
+        "k": "damage",
+        "n": 5,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 8,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 11,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ]
+     ],
+     "text": [
+      "5 + M or A damage",
+      "8 + M or A damage",
+      "11 + M or A damage"
+     ]
+    },
+    "kitIncluded": true
+   },
+   "source": "mcdm.heroes.v1/kit/shining-armor"
+  },
+  {
+   "id": "sniper",
+   "name": "Sniper",
+   "equipment": "You wear no armor and wield a bow.",
+   "stamina": 0,
+   "speed": 1,
+   "stability": 0,
+   "disengage": 1,
+   "meleeDamage": [
+    0,
+    0,
+    0
+   ],
+   "rangedDamage": [
+    0,
+    0,
+    4
+   ],
+   "meleeDistance": 0,
+   "rangedDistance": 10,
+   "signature": {
+    "id": "patient_shot",
+    "name": "Patient Shot",
+    "action": "main",
+    "signature": true,
+    "keywords": [
+     "Ranged",
+     "Strike",
+     "Weapon"
+    ],
+    "distance": {
+     "ranged": 15
+    },
+    "distanceText": "Ranged 15",
+    "target": {
+     "who": "creature",
+     "count": 1
+    },
+    "targetText": "One creature",
+    "effects": [
+     {
+      "text": "If you don't take a move action this turn, this strike deals extra damage equal to your Might or Agility score (your choice)."
+     }
+    ],
+    "source": "mcdm.heroes.v1/kit/sniper#signature",
+    "flavor": "Breathe... aim... wait... then strike!",
+    "roll": {
+     "chars": [
+      "M",
+      "A"
+     ],
+     "tiers": [
+      [
+       {
+        "k": "damage",
+        "n": 3,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 6,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 13,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ]
+     ],
+     "text": [
+      "3 + M or A damage",
+      "6 + M or A damage",
+      "13 + M or A damage"
+     ]
+    },
+    "kitIncluded": true
+   },
+   "source": "mcdm.heroes.v1/kit/sniper"
+  },
+  {
+   "id": "panther",
+   "name": "Panther",
+   "equipment": "You wear no armor and wield a heavy weapon.",
+   "stamina": 6,
+   "speed": 1,
+   "stability": 1,
+   "disengage": 0,
+   "meleeDamage": [
+    0,
+    0,
+    4
+   ],
+   "rangedDamage": [
+    0,
+    0,
+    0
+   ],
+   "meleeDistance": 0,
+   "rangedDistance": 0,
+   "signature": {
+    "id": "devastating_rush",
+    "name": "Devastating Rush",
+    "action": "main",
+    "signature": true,
+    "keywords": [
+     "Melee",
+     "Strike",
+     "Weapon"
+    ],
+    "distance": {
+     "melee": 1
+    },
+    "distanceText": "Melee 1",
+    "target": {
+     "who": "creature",
+     "count": 1
+    },
+    "targetText": "One creature or object",
+    "effects": [
+     {
+      "text": "You can move up to 3 squares straight toward the target before this strike, which deals extra damage equal to the number of squares you move this way."
+     }
+    ],
+    "source": "mcdm.heroes.v1/kit/panther#signature",
+    "flavor": "The faster you move, the harder you hit.",
+    "roll": {
+     "chars": [
+      "M",
+      "A"
+     ],
+     "tiers": [
+      [
+       {
+        "k": "damage",
+        "n": 3,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 6,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 13,
+        "chars": [
+         "M",
+         "A"
+        ]
+       }
+      ]
+     ],
+     "text": [
+      "3 + M or A damage",
+      "6 + M or A damage",
+      "13 + M or A damage"
+     ]
+    },
+    "kitIncluded": true
+   },
+   "source": "mcdm.heroes.v1/kit/panther"
+  },
+  {
+   "id": "cloak_and_dagger",
+   "name": "Cloak and Dagger",
+   "equipment": "You wear light armor and wield one or two light weapons.",
+   "stamina": 3,
+   "speed": 2,
+   "stability": 0,
+   "disengage": 1,
+   "meleeDamage": [
+    1,
+    1,
+    1
+   ],
+   "rangedDamage": [
+    1,
+    1,
+    1
+   ],
+   "meleeDistance": 0,
+   "rangedDistance": 5,
+   "signature": {
+    "id": "fade",
+    "name": "Fade",
+    "action": "main",
+    "signature": true,
+    "keywords": [
+     "Melee",
+     "Ranged",
+     "Strike",
+     "Weapon"
+    ],
+    "distance": {
+     "melee": 1,
+     "ranged": 10
+    },
+    "distanceText": "Melee 1 or ranged 10",
+    "target": {
+     "who": "creature",
+     "count": 1
+    },
+    "targetText": "One creature",
+    "effects": [],
+    "source": "mcdm.heroes.v1/kit/cloak-and-dagger#signature",
+    "flavor": "A stab, and a few quick, careful steps back.",
+    "roll": {
+     "chars": [
+      "M",
+      "A"
+     ],
+     "tiers": [
+      [
+       {
+        "k": "damage",
+        "n": 3,
+        "chars": [
+         "M",
+         "A"
+        ]
+       },
+       {
+        "k": "text",
+        "text": "you can shift 1 square"
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 6,
+        "chars": [
+         "M",
+         "A"
+        ]
+       },
+       {
+        "k": "text",
+        "text": "you can shift up to 2 squares"
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 8,
+        "chars": [
+         "M",
+         "A"
+        ]
+       },
+       {
+        "k": "text",
+        "text": "you can shift up to 3 squares"
+       }
+      ]
+     ],
+     "text": [
+      "3 + M or A damage; you can shift 1 square",
+      "6 + M or A damage; you can shift up to 2 squares",
+      "8 + M or A damage; you can shift up to 3 squares"
+     ]
+    },
+    "kitIncluded": true
+   },
+   "source": "mcdm.heroes.v1/kit/cloak-and-dagger"
+  },
+  {
+   "id": "warrior_priest",
+   "name": "Warrior Priest",
+   "equipment": "You wear heavy armor and wield a light weapon.",
+   "stamina": 9,
+   "speed": 1,
+   "stability": 1,
+   "disengage": 0,
+   "meleeDamage": [
+    1,
+    1,
+    1
+   ],
+   "rangedDamage": [
+    0,
+    0,
+    0
+   ],
+   "meleeDistance": 0,
+   "rangedDistance": 0,
+   "signature": {
+    "id": "weakening_brand",
+    "name": "Weakening Brand",
+    "action": "main",
+    "signature": true,
+    "keywords": [
+     "Magic",
+     "Melee",
+     "Strike",
+     "Weapon"
+    ],
+    "distance": {
+     "melee": 1
+    },
+    "distanceText": "Melee 1",
+    "target": {
+     "who": "creature",
+     "count": 1
+    },
+    "targetText": "One creature or object",
+    "effects": [
+     {
+      "text": "Until the end of the target's next turn, they have damage weakness equal to the characteristic score used for this ability's power roll."
+     }
+    ],
+    "source": "mcdm.heroes.v1/kit/warrior-priest#signature",
+    "flavor": "The impact of your weapon brands your target for destruction.",
+    "roll": {
+     "chars": [
+      "M",
+      "R",
+      "I",
+      "P"
+     ],
+     "tiers": [
+      [
+       {
+        "k": "damage",
+        "n": 3,
+        "chars": [
+         "M",
+         "R",
+         "I",
+         "P"
+        ],
+        "types": [
+         "holy"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 5,
+        "chars": [
+         "M",
+         "R",
+         "I",
+         "P"
+        ],
+        "types": [
+         "holy"
+        ]
+       }
+      ],
+      [
+       {
+        "k": "damage",
+        "n": 8,
+        "chars": [
+         "M",
+         "R",
+         "I",
+         "P"
+        ],
+        "types": [
+         "holy"
+        ]
+       }
+      ]
+     ],
+     "text": [
+      "3 + M, R, I, or P holy damage",
+      "5 + M, R, I, or P holy damage",
+      "8 + M, R, I, or P holy damage"
+     ]
+    },
+    "kitIncluded": true
+   },
+   "source": "mcdm.heroes.v1/kit/warrior-priest"
+  }
+ ]
+}

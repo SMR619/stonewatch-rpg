@@ -1,0 +1,2360 @@
+{
+ "items": [
+  {
+   "id": "melee_weapon_free_strike",
+   "name": "Melee Weapon Free Strike",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Charge",
+    "Melee",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.common/melee-weapon-free-strike",
+   "roll": {
+    "chars": [
+     "M",
+     "A"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 2,
+       "chars": [
+        "M",
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "M",
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 7,
+       "chars": [
+        "M",
+        "A"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "2 + M or A damage",
+     "5 + M or A damage",
+     "7 + M or A damage"
+    ]
+   }
+  },
+  {
+   "id": "ranged_weapon_free_strike",
+   "name": "Ranged Weapon Free Strike",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Ranged",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "ranged": 5
+   },
+   "distanceText": "Ranged 5",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.common/ranged-weapon-free-strike",
+   "roll": {
+    "chars": [
+     "M",
+     "A"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 2,
+       "chars": [
+        "M",
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 4,
+       "chars": [
+        "M",
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "M",
+        "A"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "2 + M or A damage",
+     "4 + M or A damage",
+     "6 + M or A damage"
+    ]
+   }
+  },
+  {
+   "id": "grab",
+   "name": "Grab",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [
+    {
+     "text": "You can usually target only creatures of your size or smaller. If your Might score is 2 or higher, you can target any creature with a size equal to or less than your Might score."
+    },
+    {
+     "text": "Unless otherwise indicated, a creature can grab only one creature at a time."
+    },
+    {
+     "text": "See Conditions in Chapter 5: Classes for information on the grabbed condition."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.common/grab",
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "none"
+      }
+     ],
+     [
+      {
+       "k": "text",
+       "text": "You can grab the target, but if you do, the target can make a melee free strike against you before they are grabbed"
+      }
+     ],
+     [
+      {
+       "k": "text",
+       "text": "The target is grabbed by you"
+      }
+     ]
+    ],
+    "text": [
+     "No effect.",
+     "You can grab the target, but if you do, the target can make a melee free strike against you before they are grabbed.",
+     "The target is grabbed by you."
+    ]
+   }
+  },
+  {
+   "id": "knockback",
+   "name": "Knockback",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [
+    {
+     "text": "You can usually target only creatures of your size or smaller. If your Might score is 2 or higher, you can target any creature with a size equal to or less than your Might score."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.common/knockback",
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "move",
+       "how": "push",
+       "n": 1
+      }
+     ],
+     [
+      {
+       "k": "move",
+       "how": "push",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "k": "move",
+       "how": "push",
+       "n": 3
+      }
+     ]
+    ],
+    "text": [
+     "Push 1",
+     "Push 2",
+     "Push 3"
+    ]
+   }
+  },
+  {
+   "id": "escape_grab",
+   "name": "Escape Grab",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [],
+   "distance": {
+    "self": true
+   },
+   "distanceText": "Self",
+   "target": {
+    "who": "self",
+    "count": 1
+   },
+   "targetText": "Self",
+   "effects": [
+    {
+     "text": "You take a bane on this maneuver if your size is smaller than the size of the creature, object, or effect that has you grabbed."
+    },
+    {
+     "text": "See Conditions in Chapter 5: Classes for information on the grabbed condition."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.common/escape-grab",
+   "roll": {
+    "chars": [
+     "M",
+     "A"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "none"
+      }
+     ],
+     [
+      {
+       "k": "text",
+       "text": "You can escape the grab, but if you do, a creature who has you grabbed can make a melee free strike against you before you are no longer grabbed"
+      }
+     ],
+     [
+      {
+       "k": "text",
+       "text": "You are no longer grabbed"
+      }
+     ]
+    ],
+    "text": [
+     "No effect.",
+     "You can escape the grab, but if you do, a creature who has you grabbed can make a melee free strike against you before you are no longer grabbed.",
+     "You are no longer grabbed."
+    ]
+   }
+  },
+  {
+   "id": "inspiring_strike",
+   "name": "Inspiring Strike",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Ranged",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1,
+    "ranged": 5
+   },
+   "distanceText": "Melee 1 or ranged 5",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.tactician.level-1/inspiring-strike",
+   "flavor": "Your attack gives an ally hope.",
+   "cost": 3,
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "text",
+       "text": "you or one ally within 10 squares of you can spend a Recovery"
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "text",
+       "text": "you or one ally within 10 squares of you can spend a Recovery"
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "text",
+       "text": "you and one ally within 10 squares of you can spend a Recovery, and each of you gains an edge on the next ability roll you make during the encounter"
+      }
+     ]
+    ],
+    "text": [
+     "3 + M damage; you or one ally within 10 squares of you can spend a Recovery",
+     "5 + M damage; you or one ally within 10 squares of you can spend a Recovery",
+     "8 + M damage; you and one ally within 10 squares of you can spend a Recovery, and each of you gains an edge on the next ability roll you make during the encounter"
+    ]
+   }
+  },
+  {
+   "id": "hammer_and_anvil",
+   "name": "Hammer and Anvil",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Ranged",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1,
+    "ranged": 5
+   },
+   "distanceText": "Melee 1 or ranged 5",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "If the target is reduced to 0 Stamina before one or both chosen allies has made their strike, the ally or allies can pick a different target."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.tactician.level-1/hammer-and-anvil",
+   "flavor": "\"Let's not argue about who's the hammer and who's the anvil!\"",
+   "cost": 5,
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "text",
+       "text": "one ally within 10 squares of you can use a strike signature ability against the target as a free triggered action"
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 9,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "text",
+       "text": "one ally within 10 squares of you can use a strike signature ability that gains an edge against the target as a free triggered action"
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 12,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "text",
+       "text": "two allies within 10 squares of you can each use a strike signature ability that gains an edge against the target as a free triggered action"
+      }
+     ]
+    ],
+    "text": [
+     "5 + M damage; one ally within 10 squares of you can use a strike signature ability against the target as a free triggered action",
+     "9 + M damage; one ally within 10 squares of you can use a strike signature ability that gains an edge against the target as a free triggered action",
+     "12 + M damage; two allies within 10 squares of you can each use a strike signature ability that gains an edge against the target as a free triggered action"
+    ]
+   }
+  },
+  {
+   "id": "mark",
+   "name": "Mark",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [
+    {
+     "text": "The target is marked by you until the end of the encounter, until you are dying, or until you use this ability again. You can willingly end your mark on a creature (no action required), and if another tactician marks a creature, your mark on that creature ends. When a creature marked by you is reduced to 0 Stamina, you can use a free triggered action to mark a new target within distance."
+    },
+    {
+     "text": "You can initially mark only one creature using this ability, though other tactician abilities allow you to mark additional creatures at the same time. The mastermind tactical doctrine's Anticipation feature allows you to target additional creatures with this ability starting at 5th level."
+    },
+    {
+     "text": "While a creature marked by you is within your line of effect, you and allies within your line of effect gain an edge on power rolls made against that creature. Additionally, whenever you or any ally uses an ability to deal rolled damage to a creature marked by you, you can spend 1 focus to gain one of the following benefits as a free triggered action:"
+    },
+    {
+     "text": "- The ability deals extra damage equal to twice your Reason score. - The creature dealing the damage can spend a Recovery. - The creature dealing the damage can shift up to a number of squares equal to your Reason score. - If you damage a creature marked by you with a melee ability, the creature is taunted by you until the end of their next turn."
+    },
+    {
+     "text": "You can't gain more than one benefit from the same trigger."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.tactician.level-1/mark",
+   "flavor": "You draw your allies' attention to a specific foe—with devastating effect."
+  },
+  {
+   "id": "strike_now",
+   "name": "Strike Now!",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "ally",
+    "count": 1
+   },
+   "targetText": "One ally",
+   "effects": [
+    {
+     "text": "The target can use a signature ability as a free triggered action."
+    },
+    {
+     "text": "You target two allies instead of one.",
+     "cost": "Spend 5 Focus"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.tactician.level-1/strike-now",
+   "flavor": "Your foe left an opening. You point this out to an ally!"
+  },
+  {
+   "id": "parry",
+   "name": "Parry",
+   "action": "triggered",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 2
+   },
+   "distanceText": "Melee 2",
+   "target": {
+    "who": "ally",
+    "count": 1,
+    "orSelf": true
+   },
+   "targetText": "Self or one ally",
+   "effects": [
+    {
+     "text": "You can shift 1 square. If the target is you, or if you end this shift adjacent to the target, the target takes half the damage. If the damage has any potency effect associated with it, the potency is decreased by 1."
+    },
+    {
+     "text": "This ability's distance becomes Melee 1 + your Reason score, and you can shift up to a number of squares equal to your Reason score instead of 1 square.",
+     "cost": "Spend 1 Focus"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.tactician.level-1/parry",
+   "flavor": "Your quick reflexes cost an enemy the precision they seek.",
+   "trigger": "A creature deals damage to the target."
+  },
+  {
+   "id": "to_the_death",
+   "name": "To the Death!",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Melee",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "You gain 2 surges, and the target can make an opportunity attack against you as a free triggered action."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.fury.level-1/to-the-death",
+   "flavor": "Your reckless assault leaves you tactically vulnerable.",
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "M"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "M"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 9,
+       "chars": [
+        "M"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "3 + M damage",
+     "6 + M damage",
+     "9 + M damage"
+    ]
+   }
+  },
+  {
+   "id": "back",
+   "name": "Back!",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Area",
+    "Melee",
+    "Weapon"
+   ],
+   "distance": {
+    "burst": 1
+   },
+   "distanceText": "1 burst",
+   "target": {
+    "who": "enemy",
+    "count": "each"
+   },
+   "targetText": "Each enemy in the area",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.fury.level-1/back",
+   "flavor": "You hew about you with your mighty weapon, hurling enemies backward.",
+   "cost": 3,
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 5
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8
+      },
+      {
+       "k": "move",
+       "how": "push",
+       "n": 1
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 11
+      },
+      {
+       "k": "move",
+       "how": "push",
+       "n": 3
+      }
+     ]
+    ],
+    "text": [
+     "5 damage",
+     "8 damage; push 1",
+     "11 damage; push 3"
+    ]
+   }
+  },
+  {
+   "id": "blood_for_blood",
+   "name": "Blood for Blood!",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "You can deal 1d6 damage to yourself to deal an extra 1d6 damage to the target."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.fury.level-1/blood-for-blood",
+   "flavor": "See how well they fight after you've bled them dry.",
+   "cost": 5,
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 4,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "cond",
+       "ids": [
+        "bleeding",
+        "weakened"
+       ],
+       "ends": "save",
+       "pot": {
+        "char": "M",
+        "value": "weak"
+       }
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "cond",
+       "ids": [
+        "bleeding",
+        "weakened"
+       ],
+       "ends": "save",
+       "pot": {
+        "char": "M",
+        "value": "average"
+       }
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 10,
+       "chars": [
+        "M"
+       ]
+      },
+      {
+       "k": "cond",
+       "ids": [
+        "bleeding",
+        "weakened"
+       ],
+       "ends": "save",
+       "pot": {
+        "char": "M",
+        "value": "strong"
+       }
+      }
+     ]
+    ],
+    "text": [
+     "4 + M damage; M < WEAK, bleeding and weakened (save ends)",
+     "6 + M damage; M < AVERAGE, bleeding and weakened (save ends)",
+     "10 + M damage; M < STRONG, bleeding and weakened (save ends)"
+    ]
+   }
+  },
+  {
+   "id": "lines_of_force",
+   "name": "Lines of Force",
+   "action": "triggered",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Melee"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1,
+    "orSelf": true
+   },
+   "targetText": "Self or one creature",
+   "effects": [
+    {
+     "text": "You can select a new target of the same size or smaller within distance to be force moved instead. You become the source of the forced movement, determine the new target's destination, and can push the target instead of using the original forced movement type. Additionally, the forced movement distance gains a bonus equal to your Might score."
+    },
+    {
+     "text": "The forced movement distance gains a bonus equal to twice your Might score instead.",
+     "cost": "Spend 1 Ferocity"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.fury.level-1/lines-of-force",
+   "flavor": "You redirect the energy of motion.",
+   "trigger": "The target would be force moved."
+  },
+  {
+   "id": "blessed_light",
+   "name": "Blessed Light",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "One ally within distance gains a number of surges equal to the tier outcome of your power roll."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/blessed-light",
+   "flavor": "Burning radiance falls upon your foe, transferring some of their energy to a nearby ally.",
+   "roll": {
+    "chars": [
+     "I"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "3 + I holy damage",
+     "5 + I holy damage",
+     "8 + I holy damage"
+    ]
+   }
+  },
+  {
+   "id": "staggering_curse",
+   "name": "Staggering Curse",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Magic",
+    "Melee",
+    "Strike"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/staggering-curse",
+   "flavor": "A blast of judgment disorients your foe.",
+   "roll": {
+    "chars": [
+     "I"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "move",
+       "how": "slide",
+       "n": 1
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "move",
+       "how": "slide",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "move",
+       "how": "slide",
+       "n": 3
+      }
+     ]
+    ],
+    "text": [
+     "3 + I holy damage; slide 1",
+     "5 + I holy damage; slide 2",
+     "8 + I holy damage; slide 3"
+    ]
+   }
+  },
+  {
+   "id": "violence_will_not_aid_thee",
+   "name": "Violence Will Not Aid Thee",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [
+    {
+     "text": "The first time on a turn that the target deals damage to another creature, the target of this ability takes 1d10 lightning damage (save ends)."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/violence-will-not-aid-thee",
+   "flavor": "After some holy lightning, your enemy will think twice about their next attack.",
+   "cost": 3,
+   "roll": {
+    "chars": [
+     "I"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "lightning"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "lightning"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 9,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "lightning"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "3 + I lightning damage",
+     "6 + I lightning damage",
+     "9 + I lightning damage"
+    ]
+   }
+  },
+  {
+   "id": "curse_of_terror",
+   "name": "Curse of Terror",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/curse-of-terror",
+   "flavor": "Fear of divine judgment overwhelms your foe.",
+   "cost": 5,
+   "roll": {
+    "chars": [
+     "I"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "cond",
+       "ids": [
+        "frightened"
+       ],
+       "ends": "save",
+       "pot": {
+        "char": "I",
+        "value": "weak"
+       }
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 9,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "cond",
+       "ids": [
+        "frightened"
+       ],
+       "ends": "save",
+       "pot": {
+        "char": "I",
+        "value": "average"
+       }
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 13,
+       "chars": [
+        "I"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "cond",
+       "ids": [
+        "frightened"
+       ],
+       "ends": "save",
+       "pot": {
+        "char": "I",
+        "value": "strong"
+       }
+      }
+     ]
+    ],
+    "text": [
+     "6 + I holy damage; I < WEAK, frightened (save ends)",
+     "9 + I holy damage; I < AVERAGE, frightened (save ends)",
+     "13 + I holy damage; I < STRONG, frightened (save ends)"
+    ]
+   }
+  },
+  {
+   "id": "healing_grace",
+   "name": "Healing Grace",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "ally",
+    "count": 1,
+    "orSelf": true
+   },
+   "targetText": "Self or one ally",
+   "effects": [
+    {
+     "text": "The target can spend a Recovery."
+    },
+    {
+     "text": "For each piety spent, choose one of the following enhancements:",
+     "cost": "Spend 1+ Piety"
+    },
+    {
+     "text": "- You can target one additional ally within distance. - You can end one effect on a target that is ended by a saving throw or that ends at the end of their turn. - A prone target can stand up. - A target can spend 1 additional Recovery."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/healing-grace",
+   "flavor": "Your divine energy restores the righteous."
+  },
+  {
+   "id": "ray_of_wrath",
+   "name": "Ray of Wrath",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "You can have this ability deal holy damage."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/ray-of-wrath",
+   "flavor": "You unleash a blast of holy light upon your foe.",
+   "roll": {
+    "chars": [
+     "I"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 2,
+       "chars": [
+        "I"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 4,
+       "chars": [
+        "I"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "I"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "2 + I damage",
+     "4 + I damage",
+     "6 + I damage"
+    ]
+   }
+  },
+  {
+   "id": "word_of_guidance",
+   "name": "Word of Guidance",
+   "action": "triggered",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "ally",
+    "count": 1
+   },
+   "targetText": "One ally",
+   "effects": [
+    {
+     "text": "The power roll gains an edge."
+    },
+    {
+     "text": "The power roll has a double edge.",
+     "cost": "Spend 1 Piety"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.conduit.level-1/word-of-guidance",
+   "flavor": "You invigorate an attacking ally with divine energy.",
+   "trigger": "The target makes an ability roll for a damage-dealing ability."
+  },
+  {
+   "id": "teamwork_has_its_place",
+   "name": "Teamwork Has Its Place",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Melee",
+    "Ranged",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1,
+    "ranged": 5
+   },
+   "distanceText": "Melee 1 or ranged 5",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "If any ally is adjacent to the target, you gain 1 surge before making the power roll."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.shadow.level-1/teamwork-has-its-place",
+   "flavor": "You attack an enemy as an ally exposes their weakness.",
+   "roll": {
+    "chars": [
+     "A"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 9,
+       "chars": [
+        "A"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "3 + A damage",
+     "6 + A damage",
+     "9 + A damage"
+    ]
+   }
+  },
+  {
+   "id": "get_in_get_out",
+   "name": "Get In Get Out",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [
+    {
+     "text": "You can shift up to your speed, dividing that movement before or after your strike as desired."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.shadow.level-1/get-in-get-out",
+   "flavor": "Move unexpectedly, strike fast, and be gone!",
+   "cost": 3,
+   "roll": {
+    "chars": [
+     "A"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 11,
+       "chars": [
+        "A"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "5 + A damage",
+     "8 + A damage",
+     "11 + A damage"
+    ]
+   }
+  },
+  {
+   "id": "coup_de_grace",
+   "name": "Coup de Grace",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Melee",
+    "Ranged",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1,
+    "ranged": 5
+   },
+   "distanceText": "Melee 1 or ranged 5",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.shadow.level-1/coup-de-grace",
+   "flavor": "Your blade might be the last thing they see.",
+   "cost": 5,
+   "roll": {
+    "chars": [
+     "A"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 7,
+       "dice": [
+        2,
+        6
+       ],
+       "chars": [
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 11,
+       "dice": [
+        2,
+        6
+       ],
+       "chars": [
+        "A"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 16,
+       "dice": [
+        2,
+        6
+       ],
+       "chars": [
+        "A"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "2d6 + 7 + A damage",
+     "2d6 + 11 + A damage",
+     "2d6 + 16 + A damage"
+    ]
+   }
+  },
+  {
+   "id": "black_ash_teleport",
+   "name": "Black Ash Teleport",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Magic"
+   ],
+   "distance": {
+    "self": true
+   },
+   "distanceText": "Self",
+   "target": {
+    "who": "self",
+    "count": 1
+   },
+   "targetText": "Self",
+   "effects": [
+    {
+     "text": "You teleport up to 5 squares. If you have concealment or cover at your destination, you can use the Hide maneuver even if you are observed. If you successfully hide using this maneuver, you gain 1 surge."
+    },
+    {
+     "text": "You teleport 1 additional square for each insight spent.",
+     "cost": "Spend 1+ Insight"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.shadow.level-1/black-ash-teleport",
+   "flavor": "In a swirl of black ash, you step from one place to another."
+  },
+  {
+   "id": "in_all_this_confusion",
+   "name": "In All This Confusion",
+   "action": "triggered",
+   "signature": false,
+   "keywords": [
+    "Magic"
+   ],
+   "distance": {
+    "self": true
+   },
+   "distanceText": "Self",
+   "target": {
+    "who": "self",
+    "count": 1
+   },
+   "targetText": "Self",
+   "effects": [
+    {
+     "text": "You take half the damage, then can teleport up to 4 squares after the triggering effect resolves."
+    },
+    {
+     "text": "You teleport 1 additional square for each insight spent.",
+     "cost": "Spend 1+ Insight"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.shadow.level-1/in-all-this-confusion",
+   "flavor": "You vanish in a plume of black smoke to avoid danger.",
+   "trigger": "You take damage."
+  },
+  {
+   "id": "hesitation_is_weakness",
+   "name": "Hesitation Is Weakness",
+   "action": "freeTriggered",
+   "signature": false,
+   "keywords": [],
+   "distance": {
+    "self": true
+   },
+   "distanceText": "Self",
+   "target": {
+    "who": "self",
+    "count": 1
+   },
+   "targetText": "Self",
+   "effects": [
+    {
+     "text": "You take your turn after the triggering hero."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.shadow.level-1/hesitation-is-weakness",
+   "flavor": "Keep up the attack. Never give them a moment's grace.",
+   "trigger": "Another hero ends their turn. That hero can't have used this ability to start their turn.",
+   "cost": 1
+  },
+  {
+   "id": "bifurcated_incineration",
+   "name": "Bifurcated Incineration",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Fire",
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 2
+   },
+   "targetText": "Two creatures or objects",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/bifurcated-incineration",
+   "flavor": "Two jets of flame lance out at your command.",
+   "roll": {
+    "chars": [
+     "R"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 2,
+       "types": [
+        "fire"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 4,
+       "types": [
+        "fire"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "types": [
+        "fire"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "2 fire damage",
+     "4 fire damage",
+     "6 fire damage"
+    ]
+   }
+  },
+  {
+   "id": "viscous_fire",
+   "name": "Viscous Fire",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Fire",
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/viscous-fire",
+   "flavor": "A jet of heavy fire erupts where you strike.",
+   "roll": {
+    "chars": [
+     "R"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 2,
+       "chars": [
+        "R"
+       ],
+       "types": [
+        "fire"
+       ]
+      },
+      {
+       "k": "move",
+       "how": "push",
+       "n": 2
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "R"
+       ],
+       "types": [
+        "fire"
+       ]
+      },
+      {
+       "k": "move",
+       "how": "push",
+       "n": 3
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 7,
+       "chars": [
+        "R"
+       ],
+       "types": [
+        "fire"
+       ]
+      },
+      {
+       "k": "move",
+       "how": "push",
+       "n": 4
+      }
+     ]
+    ],
+    "text": [
+     "2 + R fire damage; push 2",
+     "5 + R fire damage; push 3",
+     "7 + R fire damage; push 4"
+    ]
+   }
+  },
+  {
+   "id": "the_flesh_a_crucible",
+   "name": "The Flesh, a Crucible",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Fire",
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "If the target is within distance at the start of your turn, you can make the power roll again without spending essence (no action required).",
+     "name": "Persistent 1"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/the-flesh-a-crucible",
+   "flavor": "Fire engulfs your target and continues to churn.",
+   "cost": 3,
+   "roll": {
+    "chars": [
+     "R"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "R"
+       ],
+       "types": [
+        "fire"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "R"
+       ],
+       "types": [
+        "fire"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 11,
+       "chars": [
+        "R"
+       ],
+       "types": [
+        "fire"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "5 + R fire damage",
+     "8 + R fire damage",
+     "11 + R fire damage"
+    ]
+   }
+  },
+  {
+   "id": "conflagration",
+   "name": "Conflagration",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Area",
+    "Fire",
+    "Magic",
+    "Ranged"
+   ],
+   "distance": {
+    "cube": {
+     "size": 3,
+     "within": 10
+    }
+   },
+   "distanceText": "3 cube within 10",
+   "target": {
+    "who": "enemy",
+    "count": "each"
+   },
+   "targetText": "Each enemy in the area",
+   "effects": [
+    {
+     "text": "At the start of your turn, you can use a maneuver to use this ability again without spending essence.",
+     "name": "Persistent 2"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/conflagration",
+   "flavor": "A storm of fire descends upon your enemies.",
+   "cost": 5,
+   "roll": {
+    "chars": [
+     "R"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 4,
+       "types": [
+        "fire"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "types": [
+        "fire"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 10,
+       "types": [
+        "fire"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "4 fire damage",
+     "6 fire damage",
+     "10 fire damage"
+    ]
+   }
+  },
+  {
+   "id": "hurl_element",
+   "name": "Hurl Element",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged",
+    "Strike"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "When you make this strike, choose the damage type from one of the following options: acid, cold, corruption, fire, lightning, poison, or sonic."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/hurl-element",
+   "flavor": "You cast a ball of elemental energy at a foe.",
+   "roll": {
+    "chars": [
+     "R"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 2,
+       "chars": [
+        "R"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 4,
+       "chars": [
+        "R"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 6,
+       "chars": [
+        "R"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "2 + R damage",
+     "4 + R damage",
+     "6 + R damage"
+    ]
+   }
+  },
+  {
+   "id": "practical_magic",
+   "name": "Practical Magic",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Magic"
+   ],
+   "distance": {
+    "self": true,
+    "special": true
+   },
+   "distanceText": "Self; see below",
+   "target": {
+    "who": "self",
+    "count": 1
+   },
+   "targetText": "Self",
+   "effects": [
+    {
+     "text": "Choose one of the following effects:"
+    },
+    {
+     "text": "- You use the Knockback maneuver (see Chapter 10: Combat), but its distance becomes the range of your Hurl Element ability, and you use Reason instead of Might for the power roll. - You choose a creature within the distance of your Hurl Element ability and one of the following damage types: acid, cold, corruption, fire, lightning, poison, or sonic. That creature takes damage of the chosen type equal to your Reason score. - You teleport up to a number of squares equal to your Reason score. If you choose this option, you can spend essence to teleport 1 additional square for each essence spent."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/practical-magic",
+   "flavor": "Your mastery of elemental power lets you customize your conjurations."
+  },
+  {
+   "id": "explosive_assistance",
+   "name": "Explosive Assistance",
+   "action": "triggered",
+   "signature": false,
+   "keywords": [
+    "Fire",
+    "Magic",
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "ally",
+    "count": 1,
+    "orSelf": true
+   },
+   "targetText": "Self or one ally",
+   "effects": [
+    {
+     "text": "The forced movement distance gains a bonus equal to your Reason score."
+    },
+    {
+     "text": "The forced movement distance gains a bonus equal to twice your Reason score instead.",
+     "cost": "Spend 1 Essence"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.elementalist.level-1/explosive-assistance",
+   "flavor": "You add a little magic to an ally's aggression at just the right time.",
+   "trigger": "The target force moves a creature or object."
+  },
+  {
+   "id": "your_allies_cannot_save_you",
+   "name": "Your Allies Cannot Save You!",
+   "action": "main",
+   "signature": true,
+   "keywords": [
+    "Melee",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "Each enemy adjacent to the target is pushed away from the target up to a number of squares equal to your Presence score."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.censor.level-1/your-allies-cannot-save-you",
+   "flavor": "Your magic strike turns your foe's guilt into a burst of holy power.",
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 3,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "3 + M holy damage",
+     "5 + M holy damage",
+     "8 + M holy damage"
+    ]
+   }
+  },
+  {
+   "id": "the_gods_punish_and_defend",
+   "name": "The Gods Punish and Defend",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Melee",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1
+   },
+   "distanceText": "Melee 1",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature or object",
+   "effects": [
+    {
+     "text": "You can spend a Recovery to allow yourself or one ally within 10 squares to regain Stamina equal to your recovery value."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.censor.level-1/the-gods-punish-and-defend",
+   "flavor": "You channel holy energy to smite a foe and heal an ally.",
+   "cost": 3,
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 8,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 11,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      }
+     ]
+    ],
+    "text": [
+     "5 + M holy damage",
+     "8 + M holy damage",
+     "11 + M holy damage"
+    ]
+   }
+  },
+  {
+   "id": "purifying_fire",
+   "name": "Purifying Fire",
+   "action": "main",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Melee",
+    "Ranged",
+    "Strike",
+    "Weapon"
+   ],
+   "distance": {
+    "melee": 1,
+    "ranged": 5
+   },
+   "distanceText": "Melee 1 or ranged 5",
+   "target": {
+    "who": "creature",
+    "count": 1
+   },
+   "targetText": "One creature",
+   "effects": [
+    {
+     "text": "While the target has fire weakness from this ability, you can choose to have your abilities deal fire damage to the target instead of holy damage."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.censor.level-1/purifying-fire",
+   "flavor": "The gods judge, fire cleanses.",
+   "cost": 5,
+   "roll": {
+    "chars": [
+     "M"
+    ],
+    "tiers": [
+     [
+      {
+       "k": "damage",
+       "n": 5,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "weakness",
+       "n": 3,
+       "ends": "save",
+       "type": "fire",
+       "pot": {
+        "char": "M",
+        "value": "weak"
+       }
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 9,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "weakness",
+       "n": 5,
+       "ends": "save",
+       "type": "fire",
+       "pot": {
+        "char": "M",
+        "value": "average"
+       }
+      }
+     ],
+     [
+      {
+       "k": "damage",
+       "n": 12,
+       "chars": [
+        "M"
+       ],
+       "types": [
+        "holy"
+       ]
+      },
+      {
+       "k": "weakness",
+       "n": 7,
+       "ends": "save",
+       "type": "fire",
+       "pot": {
+        "char": "M",
+        "value": "strong"
+       }
+      }
+     ]
+    ],
+    "text": [
+     "5 + M holy damage; M < WEAK, the target has fire weakness 3 (save ends)",
+     "9 + M holy damage; M < AVERAGE, the target has fire weakness 5 (save ends)",
+     "12 + M holy damage; M < STRONG, the target has fire weakness 7 (save ends)"
+    ]
+   }
+  },
+  {
+   "id": "judgment",
+   "name": "Judgment",
+   "action": "maneuver",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "enemy",
+    "count": 1
+   },
+   "targetText": "One enemy",
+   "effects": [
+    {
+     "text": "The target is judged by you until the end of the encounter, you use this ability again, you willingly end this effect (no action required), or another censor judges the target."
+    },
+    {
+     "text": "Whenever a creature judged by you uses a main action and is within your line of effect, you can use a free triggered action to deal holy damage equal to twice your Presence score to them."
+    },
+    {
+     "text": "When a creature judged by you is reduced to 0 Stamina, you can use a free triggered action to use this ability against a new target."
+    },
+    {
+     "text": "Additionally, you can spend 1 wrath to take one of the following free triggered actions:"
+    },
+    {
+     "text": "- When an adjacent creature judged by you starts to shift, you make a melee free strike against them and their speed becomes 0 until the end of the current turn, preventing them from shifting. - When a creature judged by you within 10 squares makes a power roll, you cause them to take a bane on the roll. - When a creature judged by you within 10 squares uses an ability with a potency that targets only one creature, the potency is reduced by 1 for that creature. - If you damage a creature judged by you with a melee ability, the creature is taunted by you until the end of their next turn."
+    },
+    {
+     "text": "You can choose only one free triggered action option at a time, even if multiple options are triggered by the same effect."
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.censor.level-1/judgment",
+   "flavor": "You utter a prayer that outlines your foe in holy energy."
+  },
+  {
+   "id": "my_life_for_yours",
+   "name": "My Life for Yours",
+   "action": "triggered",
+   "signature": false,
+   "keywords": [
+    "Magic",
+    "Ranged"
+   ],
+   "distance": {
+    "ranged": 10
+   },
+   "distanceText": "Ranged 10",
+   "target": {
+    "who": "ally",
+    "count": 1,
+    "orSelf": true
+   },
+   "targetText": "Self or one ally",
+   "effects": [
+    {
+     "text": "You spend a Recovery and the target regains Stamina equal to your recovery value."
+    },
+    {
+     "text": "You can end one effect on the target that is ended by a saving throw or that ends at the end of their turn, or a prone target can stand up.",
+     "cost": "Spend 1 Wrath"
+    }
+   ],
+   "source": "mcdm.heroes.v1/feature.ability.censor.level-1/my-life-for-yours",
+   "flavor": "You channel some of your vitality into more resilience for you or an ally.",
+   "trigger": "The target starts their turn or takes damage."
+  }
+ ]
+}
