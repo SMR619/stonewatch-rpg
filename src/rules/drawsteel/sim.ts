@@ -16,6 +16,7 @@ import type {
   Flow,
   GameEvent,
   MoveOption,
+  QuickPlan,
   Side,
   StatusView,
   TargetOption,
@@ -58,6 +59,8 @@ export interface DrawSteelSetup {
   encounter: Encounter;
   heroes: string[];
   victories?: number;
+  /** Extra heroes' worth of enemies: 0 is the book's standard fight, 2 is its hard one. */
+  threat?: number;
 }
 
 export type Mode = 'melee' | 'ranged' | 'area' | 'self';
@@ -171,7 +174,7 @@ export class DrawSteelBattle implements BattleSim {
     };
     let k = 0;
     for (const g of enc.groups) {
-      if ((g.minParty ?? 0) > setup.heroes.length) continue;
+      if ((g.minParty ?? 0) > setup.heroes.length + (setup.threat ?? 0)) continue;
       const order: string[] = [];
       for (const m of g.members) {
         if ('monster' in m) {
@@ -1355,14 +1358,16 @@ export class DrawSteelBattle implements BattleSim {
     });
   }
 
-  targetOption(u: Unit, ab: Ability, t: Unit): TargetOption {
-    const mode = this.modeFor(u, ab, t) ?? 'ranged';
+  targetOption(u: Unit, ab: Ability, t: Unit, at: Pt = u.pos): TargetOption {
+    const mode = this.modeFor(u, ab, t, at) ?? 'ranged';
     if (!ab.roll || t.side === u.side) return { id: t.id };
-    const s = this.swing(u, t, ab, mode);
+    const s = this.swing(u, t, ab, mode, at);
     const ch = this.tierChances(this.rollBonus(u, ab), s.net);
     const notes: string[] = [];
     if (s.edges.length) notes.push(`${s.edges.length > 1 ? 'Double edge' : 'Edge'}: ${s.edges.join(', ')}`);
     if (s.banes.length) notes.push(`${s.banes.length > 1 ? 'Double bane' : 'Bane'}: ${[...new Set(s.banes)].join(', ')}`);
+    const extra = SCRIPTS[ab.id]?.note?.(this, u, at !== u.pos);
+    if (extra) notes.push(extra);
     return { id: t.id, notes, odds: ([1, 2, 3] as const).map((k) => ({ label: `Tier ${k}`, chance: ch[k - 1] as number, result: this.tierText(u, ab, k, mode, t) })) };
   }
 
@@ -1571,7 +1576,7 @@ export class DrawSteelBattle implements BattleSim {
       if (u.surges > 0 && hurts(t)) options.push({ id: `surge:${t.id}`, label: `Surges${many}`, detail: `+${hi} damage each`, max: Math.min(3, u.surges), group: 'surge' });
       const pot = (ab.roll?.tiers[(c.tier.get(t.id) as number) - 1] ?? []).find((p) => 'pot' in p && p.pot && this.resists(t, p.pot.char) === this.potencyNumber(u, p.pot));
       if (pot && u.surges >= 2) options.push({ id: `pot:${t.id}`, label: `Make it stick${many}`, detail: `2 surges: ${pot.k === 'cond' ? pot.ids.join(' and ') : 'the effect'} lands`, max: 1, group: `pot` });
-      if (this.tokens > 0 && !this.budget.tokenUsed && hurts(t) && this.current?.side === 'heroes') options.push({ id: `token:${t.id}`, label: `Hero token${many}`, detail: `+${2 * hi} damage (${this.tokens} left)`, max: 1, group: 'token' });
+      if (this.tokens > 0 && !this.budget.tokenUsed && hurts(t) && this.current?.side === 'heroes') options.push({ id: `token:${t.id}`, label: `Hero token${many}`, detail: `+${2 * hi} damage (${this.tokens} left)`, max: 1, group: 'token', ...(this.tokenMatters(c, t, 2 * hi) ? {} : { minor: true }) });
       const m = this.living('heroes').find((h) => h.marked === t.id && h.resource >= 1 && this.canTrigger(h));
       if (m && hurts(t)) {
         options.push({ id: `mark:dmg:${t.id}`, label: `Mark: +${2 * m.chars.R} damage`, detail: `1 of ${m.name}'s ${m.resource} focus`, max: 1, group: 'mark' });
@@ -1621,6 +1626,17 @@ export class DrawSteelBattle implements BattleSim {
       }
       this.log(`${guide.name}'s word guides the blow: tier ${[...new Set(foes.map((t) => c.tier.get(t.id)))].join(' and ')}.`, 'good');
     }
+  }
+
+  /** A hero token on damage is worth a question only when it would finish the target and nothing else would. */
+  private tokenMatters(c: Cast, t: Unit, more: number): boolean {
+    const squad = t.squad ? this.squads.get(t.squad) : undefined;
+    if (squad) return false;
+    const tier = c.tier.get(t.id) as 1 | 2 | 3;
+    const mode = c.mode.get(t.id) ?? 'melee';
+    const base = (c.ab.roll?.tiers[tier - 1] ?? []).reduce((n, p) => n + (p.k === 'damage' ? this.partDamage(c.u, c.ab, p, tier, mode) : 0), 0);
+    const left = t.stamina + t.temp;
+    return base < left && base + more >= left;
   }
 
   private *markSpend(c: Cast): Flow {
@@ -1889,6 +1905,7 @@ export class DrawSteelBattle implements BattleSim {
         enabled: !why,
         ...(why ? { why } : {}),
         canHit,
+        aim: area || ab.target.who !== 'self',
         tags: [...(ab.signature ? ['signature'] : []), ...(ab.cost ? ['heroic'] : []), ...(slot === 'main' && ab.action === 'maneuver' ? ['uses main'] : [])],
         ...extra,
         ab,
@@ -1928,7 +1945,7 @@ export class DrawSteelBattle implements BattleSim {
     if (u.side === 'heroes') {
       const canFree = this.freeStrikeTargets(u);
       out.push({
-        id: 'free_strike', name: 'Free strike', slot: 'main', text: ['A plain attack with whatever is at hand, up close or at range.'], canHit: canFree.map((t) => t.id), tags: ['basic'], quick: 1,
+        id: 'free_strike', name: 'Free strike', slot: 'main', aim: true, text: ['A plain attack with whatever is at hand, up close or at range.'], canHit: canFree.map((t) => t.id), tags: ['basic'], quick: 1,
         enabled: b.main > 0 && canFree.length > 0, ...(b.main <= 0 ? { why: 'Already used this turn' } : !canFree.length ? { why: 'No target in reach' } : {}),
         run: function* (): Flow<boolean> {
           const t = yield* self.freeStrike(u, { optional: true });
@@ -1941,7 +1958,7 @@ export class DrawSteelBattle implements BattleSim {
     }
     const chargeable = this.chargeOptions(u);
     out.push({
-      id: 'charge', name: 'Charge', slot: 'main', text: [`Move up to ${this.speed(u)} squares in a straight line, then strike.`], tags: ['basic'], canHit: [...chargeable.keys()],
+      id: 'charge', name: 'Charge', slot: 'main', aim: true, text: [`Move up to ${this.speed(u)} squares in a straight line, then strike.`], tags: ['basic'], canHit: [...chargeable.keys()],
       enabled: b.main > 0 && chargeable.size > 0, ...(b.main <= 0 ? { why: 'Already used this turn' } : !chargeable.size ? { why: 'No clear line to an enemy' } : {}),
       run: function* (): Flow<boolean> {
         return yield* self.charge(u);
@@ -1976,7 +1993,7 @@ export class DrawSteelBattle implements BattleSim {
           a.effects = a.effects.filter((e) => e.id !== 'prone');
           self.log(`${u.name} helps ${a.name} up.`, 'good');
           return true;
-        });
+        }, { aim: true });
       const near = this.enemies(u).filter((e) => this.gap(u, e) <= 1 && !e.hidden);
       plain('aid_attack', 'Aid Attack', 'maneuver', 'Pick an enemy next to you. The next ally to roll against it before your next turn gets an edge.', near.length ? undefined : 'No enemy next to you', function* () {
         const got = yield* self.pickUnits(u, 'aid_attack', 'Aid attacks against whom?', near.map((e) => ({ id: e.id })), 1, 1, true);
@@ -1985,7 +2002,7 @@ export class DrawSteelBattle implements BattleSim {
         self.put(e, { id: 'aided', src: u.id, ends: 'srcStart' });
         self.log(`${u.name} opens up ${e.name}'s guard.`, 'good');
         return true;
-      });
+      }, { aim: true });
       plain('hide', 'Hide', 'maneuver', "Hide from enemies that can't see you clearly. While hidden you can't be targeted, and your next attack has an edge.", this.canHide(u, false), function* () {
         self.hide(u);
         return true;
@@ -2001,7 +2018,7 @@ export class DrawSteelBattle implements BattleSim {
         if (how === 'recover') yield* self.recover(a);
         else yield* self.save(a, saves[Number(how.slice(1))] as Effect);
         return true;
-      });
+      }, { aim: true });
       plain('defend', 'Defend', 'main', 'Attacks against you have a double bane until your next turn.', this.living().some((x) => x.effects.some((e) => e.id === 'taunted' && e.src === u.id)) ? "No benefit while you're taunting someone" : undefined, function* () {
         self.put(u, { id: 'defending', src: u.id, ends: 'srcStart' });
         self.log(`${u.name} defends.`, 'good');
@@ -2018,7 +2035,7 @@ export class DrawSteelBattle implements BattleSim {
       u.turn.add('moved');
       if (self.has(u, 'dazed')) self.endDazedTurn();
       return true;
-    });
+    }, { aim: true });
     if (b.move <= 0 && b.left <= 0) {
       const why = b.main <= 0 ? 'Already used this turn' : this.speed(u) <= 0 ? "You can't move" : undefined;
       out.push({
@@ -2309,6 +2326,37 @@ export class DrawSteelBattle implements BattleSim {
 
   decide(d: Decision): Answer {
     return this.tactics.decide(d);
+  }
+
+  hint(d: Decision): Answer {
+    return new Tactics(this).decide(d);
+  }
+
+  quickPlan(enemy: string): QuickPlan | null {
+    const u = this.current;
+    const t = this.units.find((x) => x.id === enemy);
+    if (!u || !t || t.dead || t.hidden || t.side === u.side || this.budget.main <= 0) return null;
+    const list = this.actionList(u).filter((a) => a.quick !== undefined).sort((a, b) => (b.quick as number) - (a.quick as number));
+    for (const a of list) if (a.enabled && a.canHit?.includes(t.id)) return { action: a.id, name: a.name, target: a.ab ? this.targetOption(u, a.ab, t) : { id: t.id } };
+    const b = this.budget;
+    const moves = this.moves(u, b.left > 0 ? b.left : b.move > 0 ? this.speed(u) : 0);
+    for (const a of list) {
+      const ab = a.ab;
+      if (!ab || (ab.distance.burst ?? ab.distance.cube ?? ab.distance.line)) continue;
+      if (a.why && a.why !== 'No target in reach') continue;
+      let best: { m: MoveOption; score: number } | null = null;
+      for (const m of moves) {
+        const sight = this.grid.sight(m, u.n, t.pos, t.n);
+        const mode = this.modeFor(u, ab, t, m);
+        if (!sight || !mode) continue;
+        const net = this.swing(u, t, ab, mode, m).net;
+        const score = m.cost - 3 * net + (m.warn ? 50 : 0) + (mode === 'ranged' && this.enemies(u).some((e) => gap(m, u.n, e.pos, e.n) <= 1) ? 4 : 0);
+        if (!best || score < best.score) best = { m, score };
+      }
+      if (best) return { action: a.id, name: a.name, move: best.m, target: this.targetOption(u, ab, t, best.m) };
+    }
+    const charge = this.actionList(u).find((a) => a.id === 'charge' && a.enabled && a.canHit?.includes(t.id));
+    return charge ? { action: 'charge', name: 'Charge', target: { id: t.id } } : null;
   }
 
   view(): BattleView {

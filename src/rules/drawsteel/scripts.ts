@@ -28,6 +28,8 @@ export interface Script {
   persist?: (b: DrawSteelBattle, u: Unit, p: Unit['persist'][number]) => Flow;
   /** How keen "click an enemy" is to pick this. Higher wins. */
   quick?: number;
+  /** An extra line for the odds card. `moving` = the player would walk first. */
+  note?: (b: DrawSteelBattle, u: Unit, moving: boolean) => string | undefined;
 }
 
 /** Offers to keep a persistent spell going. */
@@ -157,7 +159,7 @@ export const SCRIPTS: Record<string, Script> = {
       for (const t of c.targets) b.put(t, { id: 'taunted', src: u.id, ends: 'eot' });
     },
   },
-  patient_shot: { quick: 5, damage: (_b, u) => (u.turn.has('moved') ? 0 : Math.max(u.chars.M, u.chars.A)) },
+  patient_shot: { quick: 5, note: (_b, u, moving) => (moving || u.turn.has('moved') ? undefined : `Not moved: +${Math.max(u.chars.M, u.chars.A)} damage`), damage: (_b, u) => (u.turn.has('moved') ? 0 : Math.max(u.chars.M, u.chars.A)) },
 
   // ------------------------------------------------------------ fury
   to_the_death: {

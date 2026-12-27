@@ -1,4 +1,4 @@
-import type { Answer, BattleResult, BattleView, Decision, Flow, GameEvent, Side } from './decisions';
+import type { Answer, BattleResult, BattleView, Decision, Flow, GameEvent, QuickPlan, Side } from './decisions';
 import { Rng } from './rng';
 
 /** What every rules mode hands the engine. This is the whole interface a new mode has to fill in. */
@@ -17,6 +17,10 @@ export interface BattleSim {
   drainEvents(): GameEvent[];
   /** Fixed tactics: the same position always gives the same answer. No dice, no AI service. */
   decide(d: Decision): Answer;
+  /** What the tactics would do here, without committing to anything. Feeds the Hint button. */
+  hint(d: Decision): Answer;
+  /** The sensible attack when the player just clicks an enemy: which one, and where to stand. */
+  quickPlan(enemy: string): QuickPlan | null;
 }
 
 export interface SavedBattle {
@@ -29,6 +33,8 @@ interface Entry {
   answer: Answer;
   draws: number;
   byPlayer: boolean;
+  /** What was being asked. */
+  kind: Decision['kind'];
 }
 
 /**
@@ -72,8 +78,13 @@ export class BattleRunner<Setup> {
 
   private apply(a: Answer, byPlayer: boolean): void {
     if (!this.decision) return;
-    this.entries.push({ answer: a, draws: this.rng.draws, byPlayer });
+    this.entries.push({ answer: a, draws: this.rng.draws, byPlayer, kind: this.decision.kind });
     this.take(this.flow.next(a));
+  }
+
+  /** How many answers the fight has seen so far. */
+  get length(): number {
+    return this.entries.length;
   }
 
   /** The player's answer to the current decision. */
@@ -96,15 +107,25 @@ export class BattleRunner<Setup> {
     for (let i = 0; i < limit && this.waitingOnAuto; i++) this.autoStep();
   }
 
-  /** The player's last answer can be taken back if no die has been rolled since and nobody else has acted. */
-  get canUndo(): boolean {
-    const last = this.entries.at(-1);
-    return !!last && last.byPlayer && last.draws === this.rng.draws;
+  /** How many answers to drop to get back to the player's last open choice, or 0 if a die has been rolled since. */
+  private get steps(): number {
+    for (let i = this.entries.length - 1; i >= 0; i--) {
+      const e = this.entries[i] as Entry;
+      if (!e.byPlayer || e.draws !== this.rng.draws) return 0;
+      if (e.kind === 'turn' || e.kind === 'pickActor') return this.entries.length - i;
+    }
+    return 0;
   }
 
+  get canUndo(): boolean {
+    return this.steps > 0;
+  }
+
+  /** Goes back to the last time the player was free to choose what to do. Rebuilds the fight from its answers. */
   undo(): void {
-    if (!this.canUndo) return;
-    const keep = this.entries.slice(0, -1);
+    const n = this.steps;
+    if (!n) return;
+    const keep = this.entries.slice(0, -n);
     this.entries = [];
     this.start();
     for (const e of keep) this.apply(e.answer, e.byPlayer);
@@ -113,6 +134,14 @@ export class BattleRunner<Setup> {
 
   view(): BattleView {
     return this.sim.view();
+  }
+
+  hint(): Answer | null {
+    return this.decision ? this.sim.hint(this.decision) : null;
+  }
+
+  quickPlan(enemy: string): QuickPlan | null {
+    return this.decision?.kind === 'turn' ? this.sim.quickPlan(enemy) : null;
   }
 
   events(): GameEvent[] {

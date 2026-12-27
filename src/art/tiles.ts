@@ -35,13 +35,12 @@ export function paintFloor(c: Ctx, tx: number, ty: number, ox: number, oy: numbe
   }
 }
 
-export function paintWall(c: Ctx, tx: number, ty: number, ox: number, oy: number, front: boolean): void {
+export function paintWall(c: Ctx, tx: number, ty: number, ox: number, oy: number, front: boolean, back = true): void {
   // Top of the wall; the lower part shows its face when open ground is in front.
   px(c, stone[2], ox, oy, 16, 16);
-  px(c, stone[3], ox, oy, 16, 1);
+  if (back) px(c, stone[3], ox, oy, 16, 1);
   for (let i = 0; i < 3; i++) px(c, '#5F667C', ox + Math.floor(speckle(tx, ty, i) * 13), oy + 2 + Math.floor(speckle(tx, ty, i + 5) * 5), 3, 1);
   if (!front) {
-    px(c, '#495062', ox, oy + 15, 16, 1);
     return;
   }
   px(c, stone[0], ox, oy + 7, 16, 9);

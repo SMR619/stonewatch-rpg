@@ -28,6 +28,8 @@ export interface ActionView {
   canHit?: string[];
   /** The rules mode's suggestion when the player just clicks an enemy. Higher wins. */
   quick?: number;
+  /** True when picking it leads to choosing targets or a place, so there is still a way back. */
+  aim?: boolean;
   tags?: string[];
 }
 
@@ -83,6 +85,17 @@ export interface BoostOption {
   max: number;
   /** Options that share a group can't be combined. */
   group?: string;
+  /** Available, but unlikely to matter right now. The screen may skip a question made only of these. */
+  minor?: boolean;
+}
+
+/** What a plain click on an enemy would do. */
+export interface QuickPlan {
+  action: string;
+  name: string;
+  /** Where to walk first, if the enemy is out of reach from here. */
+  move?: MoveOption;
+  target: TargetOption;
 }
 
 interface Base {
