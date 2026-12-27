@@ -67,7 +67,7 @@ button:disabled { opacity: .45; cursor: default; }
 .tip.on { display: grid; }
 .tip.full, [data-device=touch] .tip { pointer-events: auto; }
 .tip h3 { font: 25px/1 var(--body); } .tip .line { color: var(--dim); } .tip .warn { color: #ffb29f; } .tip .note { color: var(--water); } .tip .do { color: var(--gold); } .tip p b { color: var(--gold); font-weight: 400; }
-.tip button { justify-self: start; margin-top: 4px; }
+.tip button { justify-self: start; margin-top: 4px; } .tip .go { position: sticky; bottom: 0; min-width: 130px; }
 .odds { display: grid; gap: 3px; }
 .odds > div { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: center; }
 .odds .c { position: relative; background: #0b0b12; height: 21px; } .odds .c i { position: absolute; inset: 0 auto 0 0; background: #2e638a; } .odds .c b { position: relative; color: var(--ink) !important; padding-left: 6px; }
@@ -123,7 +123,7 @@ p.roll { position: static; transform: none; display: block; opacity: 1; backgrou
   .hero .hp { width: 100%; height: 17px; } .hero .hp em { font-size: 15px; padding: 0; display: block; line-height: 17px; } .hero .counts { justify-self: center; color: var(--gold); font-size: 17px; }
   .hero .counts span::before { content: '◆ '; font-size: 12px; }
   .command { height: 300px; max-height: 44vh; padding: 6px 8px; }
-  .tip { grid-area: board; margin: 6px; align-self: end; max-height: 62%; background: rgba(27, 30, 34, .96); } .tip.up { align-self: start; } .tip.full { max-height: calc(100% - 12px); }
+  .tip { grid-area: board; margin: 6px; align-self: end; max-height: 78%; background: rgba(27, 30, 34, .96); } .tip.up { align-self: start; } .tip.full { max-height: calc(100% - 12px); }
   .head .tools { margin: 0; flex-basis: 100%; flex-wrap: nowrap; gap: 5px; } .head .tools button { flex: 0 1 auto; padding: 2px 9px; font-size: 19px; min-height: 42px; } .turn .tools button { flex: 1 1 auto; }
   .command:not(.turn) .head .tools { flex-basis: auto; margin-left: auto; }
   .acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .head h2 { font-size: 24px; } .budget { gap: 9px; font-size: 18px; order: 3; flex-basis: 100%; }

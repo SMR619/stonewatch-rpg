@@ -82,6 +82,7 @@ export class BattleScreen {
     if (o.answers?.length) this.runner.events();
     this.view = this.runner.view();
     this.root.append(this.top, this.board, this.command, this.party, this.logBox, this.tip, this.cover);
+    this.root.dataset['device'] = this.device;
     this.logBox.setAttribute('role', 'log');
     this.scene.floater = (at, text, tone) => this.float(at, text, tone);
     this.scene.onReady = () => {

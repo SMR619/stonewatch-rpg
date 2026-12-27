@@ -8,6 +8,8 @@ export default defineConfig({
     outDir: 'dist',
     assetsInlineLimit: 0,
     chunkSizeWarningLimit: 2000,
+    // index.html is the game; fight.html opens straight into the practice fight.
+    rollupOptions: { input: ['index.html', 'fight.html'] },
   },
   server: { port: 5173 },
 });

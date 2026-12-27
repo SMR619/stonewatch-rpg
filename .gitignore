@@ -6,3 +6,5 @@ test-results/
 *.log
 .env
 .env.*
+dist-page/
+packs-private/
