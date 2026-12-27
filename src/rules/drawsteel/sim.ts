@@ -1588,7 +1588,7 @@ export class DrawSteelBattle implements BattleSim {
     }
     for (const o of SCRIPTS[ab.id]?.boosts?.(this, u, c) ?? []) options.push(o);
     if (!options.length) return;
-    const lines = foes.map((t) => `${foes.length > 1 ? `${t.name}: ` : ''}tier ${c.tier.get(t.id)}, ${this.tierText(u, ab, c.tier.get(t.id) as 1 | 2 | 3, c.mode.get(t.id) ?? 'melee', t)}`);
+    const lines = foes.map((t) => `${foes.length > 1 ? `${t.name}, t` : 'T'}ier ${c.tier.get(t.id)}: ${this.tierText(u, ab, c.tier.get(t.id) as 1 | 2 | 3, c.mode.get(t.id) ?? 'melee', t)}`);
     const a = yield { kind: 'boost', side: u.side, actor: u.id, tag: ab.id, prompt: `${ab.name}: rolled ${c.total}`, detail: lines.join('. '), options };
     const want = 'boost' in a ? a.boost : {};
     const groups = new Set<string>();

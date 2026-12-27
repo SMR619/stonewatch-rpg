@@ -165,7 +165,8 @@ export class Grid {
     if (a.x === b.x && a.y === b.y) return 2;
     const ka = key(a.x, a.y);
     const kb = key(b.x, b.y);
-    const k = ka < kb ? ka * 1048576 + kb : kb * 1048576 + ka;
+    // Cover depends on who is looking, so each direction is remembered separately.
+    const k = ka * 1048576 + kb;
     const cached = this.sightCache.get(k);
     if (cached !== undefined) return cached;
     let best: Sight = 0;

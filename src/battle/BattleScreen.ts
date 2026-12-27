@@ -449,7 +449,7 @@ export class BattleScreen {
       this.showBasics = basics;
       this.renderCommand();
     };
-    return [button(`tab${this.showBasics ? '' : ' on'}`, flip(false), 'Abilities'), button(`tab${this.showBasics ? ' on' : ''}`, flip(true), 'Everyday moves')];
+    return [button(`tab${this.showBasics ? '' : ' on'}`, flip(false), 'Abilities'), button(`tab${this.showBasics ? ' on' : ''}`, flip(true), 'Basics')];
   }
 
   private endTurn(): void {
