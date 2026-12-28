@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/voice-lines.schema.json",
+  "title": "Voice line manifest",
+  "description": "One entry per voiced line. Line ids come from #line: tags in the ink dialogue files. Audio files are named vo_<speaker>_<line_id>.<ext>.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["speakers", "lines"],
+  "properties": {
+    "speakers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "voice"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "name": { "$ref": "common.schema.json#/$defs/displayName" },
+          "voice": { "type": "string", "minLength": 1, "maxLength": 400, "description": "Voice description for ElevenLabs Voice Design, or a voice id once chosen." }
+        }
+      }
+    },
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "speaker", "text", "textHash", "status"],
+        "properties": {
+          "id": { "$ref": "common.schema.json#/$defs/id" },
+          "speaker": { "$ref": "common.schema.json#/$defs/id" },
+          "text": { "type": "string", "minLength": 1, "maxLength": 240, "description": "One dialogue box (writing bible limit)." },
+          "textHash": { "type": "string", "pattern": "^[0-9a-f]{16}$", "description": "First 16 hex chars of SHA-256 of the text. If the ink text changes, this no longer matches and the line must be re-recorded." },
+          "file": { "type": "string", "pattern": "^assets/vo/vo_[a-z0-9_]+\\.(mp3|ogg)$" },
+          "status": { "enum": ["script", "recorded", "approved"] }
+        },
+        "if": { "properties": { "status": { "enum": ["recorded", "approved"] } } },
+        "then": { "required": ["file"] }
+      }
+    }
+  }
+}

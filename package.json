@@ -1,9 +1,37 @@
 {
   "name": "stonewatch-rpg",
-  "version": "0.1.0",
-  "description": "Echoes of Stonewatch Keep — a Gold Box-style browser RPG",
+  "version": "0.0.1",
+  "description": "Echoes of Stonewatch Keep: a free Gold Box-style computer RPG",
   "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
   "scripts": {
-    "start": "npx serve ."
+    "dev": "vite",
+    "build": "vite build",
+    "page": "tsx tools/build-page.ts",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "content": "tsx tools/validate-content.ts",
+    "e2e": "playwright test",
+    "check": "npm run typecheck && npm run test && npm run content && npm run build"
+  },
+  "dependencies": {
+    "phaser": "4.2.1"
+  },
+  "devDependencies": {
+    "@fontsource/pixelify-sans": "^6.0.0",
+    "@fontsource/vt323": "^6.0.1",
+    "@playwright/test": "1.65.1",
+    "@types/node": "22.20.7",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "inkjs": "2.4.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
   }
 }

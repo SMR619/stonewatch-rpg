@@ -1,0 +1,11 @@
+{
+  "id": "kholo_raider",
+  "name": "Kholo Raider",
+  "status": "placeholder",
+  "kind": "humanoid",
+  "size": "medium",
+  "aiRole": "skirmisher",
+  "description": "Placeholder test creature for the data checks. Not final numbers or text.",
+  "art": { "token": "assets/tokens/kholo_raider.png" },
+  "tags": ["kholo", "test_content"]
+}

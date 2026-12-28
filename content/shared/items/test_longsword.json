@@ -1,0 +1,9 @@
+{
+  "id": "test_longsword",
+  "name": "Test Longsword",
+  "status": "placeholder",
+  "category": "weapon",
+  "description": "Placeholder item for the data checks.",
+  "icon": "assets/icons/test_longsword.png",
+  "tags": ["test_content"]
+}

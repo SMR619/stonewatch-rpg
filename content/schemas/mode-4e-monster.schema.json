@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/mode-4e-monster.schema.json",
+  "title": "4e monster stat block",
+  "description": "DRAFT format: field list to be checked against the Monster Manual and Rules Compendium in Phase 1 (books not reachable yet).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "mode", "creature", "status", "level", "rank", "role", "hp", "initiative", "speed", "defenses", "abilities", "powers"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "mode": { "const": "4e" },
+    "creature": { "$ref": "common.schema.json#/$defs/id", "description": "Shared creature id in content/shared/creatures." },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "level": { "type": "integer", "minimum": 1, "maximum": 40 },
+    "rank": { "enum": ["minion", "standard", "elite", "solo"] },
+    "role": { "enum": ["artillery", "brute", "controller", "lurker", "skirmisher", "soldier"] },
+    "leader": { "type": "boolean" },
+    "hp": { "type": "integer", "minimum": 1 },
+    "initiative": { "type": "integer" },
+    "speed": { "type": "integer", "minimum": 0, "maximum": 20 },
+    "defenses": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ac", "fortitude", "reflex", "will"],
+      "properties": {
+        "ac": { "type": "integer", "minimum": 0 },
+        "fortitude": { "type": "integer", "minimum": 0 },
+        "reflex": { "type": "integer", "minimum": 0 },
+        "will": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "abilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["str", "con", "dex", "int", "wis", "cha"],
+      "properties": {
+        "str": { "type": "integer", "minimum": 1 },
+        "con": { "type": "integer", "minimum": 1 },
+        "dex": { "type": "integer", "minimum": 1 },
+        "int": { "type": "integer", "minimum": 1 },
+        "wis": { "type": "integer", "minimum": 1 },
+        "cha": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "powers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "common.schema.json#/$defs/id" },
+      "uniqueItems": true,
+      "description": "4e power ids in content/modes/4e/powers."
+    },
+    "source": { "type": "string", "maxLength": 80, "description": "Book and page, once checked." }
+  }
+}

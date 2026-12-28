@@ -1,0 +1,72 @@
+{
+ "note": "From SRD 5.2.1 by Wizards of the Coast LLC, CC BY 4.0. Written by tools/dnd55/import.ts: edit the picks, not this file.",
+ "items": [
+  {
+   "id": "greatsword",
+   "name": "Greatsword",
+   "count": 2,
+   "die": 6,
+   "type": "slashing",
+   "mastery": "graze"
+  },
+  {
+   "id": "javelin",
+   "name": "Javelin",
+   "count": 1,
+   "die": 6,
+   "type": "piercing",
+   "mastery": "slow",
+   "range": 6,
+   "long": 24
+  },
+  {
+   "id": "shortsword",
+   "name": "Shortsword",
+   "count": 1,
+   "die": 6,
+   "type": "piercing",
+   "mastery": "vex",
+   "finesse": true,
+   "light": true
+  },
+  {
+   "id": "dagger",
+   "name": "Dagger",
+   "count": 1,
+   "die": 4,
+   "type": "piercing",
+   "mastery": "nick",
+   "finesse": true,
+   "light": true,
+   "range": 4,
+   "long": 12
+  },
+  {
+   "id": "shortbow",
+   "name": "Shortbow",
+   "count": 1,
+   "die": 6,
+   "type": "piercing",
+   "mastery": "vex",
+   "ammunition": true,
+   "range": 16,
+   "long": 64
+  },
+  {
+   "id": "mace",
+   "name": "Mace",
+   "count": 1,
+   "die": 6,
+   "type": "bludgeoning",
+   "mastery": "sap"
+  },
+  {
+   "id": "quarterstaff",
+   "name": "Quarterstaff",
+   "count": 1,
+   "die": 6,
+   "type": "bludgeoning",
+   "mastery": "topple"
+  }
+ ]
+}

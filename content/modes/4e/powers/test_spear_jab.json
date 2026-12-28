@@ -1,0 +1,13 @@
+{
+  "id": "test_spear_jab",
+  "mode": "4e",
+  "name": "Test Spear Jab",
+  "status": "placeholder",
+  "usage": "at_will",
+  "action": "standard",
+  "keywords": ["weapon"],
+  "target": { "shape": "melee", "range": 1, "who": "one_creature" },
+  "attack": { "bonus": 8, "vs": "ac" },
+  "hit": { "damage": "1d8 + 4" },
+  "text": "Placeholder power for the data checks."
+}

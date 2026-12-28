@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/creature.schema.json",
+  "title": "Creature (shared, mode-neutral)",
+  "description": "What a creature IS in the story, the same in every rule mode. Numbers live in content/modes/<mode>/monsters/.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "name", "status", "kind", "size", "aiRole", "art"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "name": { "$ref": "common.schema.json#/$defs/displayName" },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "kind": { "enum": ["humanoid", "beast", "undead", "fey", "fiend", "construct", "elemental", "aberration", "dragon", "plant", "ooze", "other"] },
+    "size": { "enum": ["tiny", "small", "medium", "large", "huge", "gargantuan"] },
+    "aiRole": {
+      "enum": ["artillery", "brute", "controller", "lurker", "skirmisher", "soldier"],
+      "description": "Tactics template for the monster AI. Shared by all modes so a creature fights the same way everywhere."
+    },
+    "aiLeader": { "type": "boolean", "default": false },
+    "description": { "$ref": "common.schema.json#/$defs/shortText" },
+    "art": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["token"],
+      "properties": {
+        "token": { "$ref": "common.schema.json#/$defs/assetPath" },
+        "portrait": { "$ref": "common.schema.json#/$defs/assetPath" }
+      }
+    },
+    "tags": { "$ref": "common.schema.json#/$defs/tags" }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "practice-yard",
+  "name": "Practice Yard",
+  "about": "A made-up fight for testing. It has nothing to do with either story.",
+  "public": true,
+  "encounters": {
+    "drawsteel": "yard-drawsteel.json",
+    "dnd55": "yard-dnd55.json"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/mode-4e-item.schema.json",
+  "title": "4e item rules",
+  "description": "DRAFT format: to be checked against the Player's Handbook and Adventurer's Vault in Phase 1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "mode", "item", "status", "level", "price"],
+  "properties": {
+    "id": { "$ref": "common.schema.json#/$defs/id" },
+    "mode": { "const": "4e" },
+    "item": { "$ref": "common.schema.json#/$defs/id", "description": "Shared item id in content/shared/items." },
+    "status": { "$ref": "common.schema.json#/$defs/status" },
+    "level": { "type": "integer", "minimum": 0, "maximum": 30 },
+    "price": { "type": "integer", "minimum": 0, "description": "Gold pieces." },
+    "enhancement": { "type": "integer", "minimum": 0, "maximum": 6 },
+    "properties": { "type": "string", "maxLength": 400 },
+    "power": { "$ref": "common.schema.json#/$defs/id", "description": "Item power id in content/modes/4e/powers, if any." },
+    "source": { "type": "string", "maxLength": 80 }
+  }
+}

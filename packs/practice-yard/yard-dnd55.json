@@ -1,0 +1,27 @@
+{
+  "id": "yard_dnd55",
+  "name": "Trouble in the Practice Yard",
+  "intro": "Goblins have climbed the wall of the old practice yard. Roll for initiative!",
+  "map": [
+    "####################",
+    "#......##......,...#",
+    "#..c...##..o.......#",
+    "#..c.........,,..c.#",
+    "#......,.....,...c.#",
+    "#...o......##......#",
+    "#..........##...o..#",
+    "#.....,,...........#",
+    "#..c..,......o.....#",
+    "#..c........,,..cc.#",
+    "#......##....,.....#",
+    "####################"
+  ],
+  "legend": { "#": "wall", "o": "wall", "c": "low", ",": "difficult", ".": "floor" },
+  "heroStarts": [[5, 6], [4, 8], [4, 4], [2, 6]],
+  "foes": [
+    { "monster": "goblin_boss", "at": [16, 5] },
+    { "monster": "goblin_warrior", "at": [12, 3] }, { "monster": "goblin_warrior", "at": [15, 7] },
+    { "monster": "goblin_minion", "at": [14, 5] }, { "monster": "goblin_minion", "at": [14, 9] }, { "monster": "goblin_minion", "at": [15, 3] }, { "monster": "goblin_minion", "at": [13, 1] },
+    { "monster": "goblin_warrior", "at": [18, 4], "hard": true }, { "monster": "goblin_warrior", "at": [18, 8], "hard": true }
+  ]
+}

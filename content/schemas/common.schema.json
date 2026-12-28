@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stonewatch-rpg/schemas/common.schema.json",
+  "title": "Shared definitions",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(_[a-z0-9]+)*$",
+      "minLength": 2,
+      "maxLength": 64,
+      "description": "snake_case id. Must match the file name. Never reused."
+    },
+    "status": {
+      "enum": ["placeholder", "draft", "final"],
+      "description": "placeholder = stand-in for testing; draft = written, not checked against the book; final = checked and approved."
+    },
+    "displayName": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "shortText": { "type": "string", "minLength": 1, "maxLength": 240 },
+    "assetPath": {
+      "type": "string",
+      "pattern": "^assets/[a-z0-9_/]+\\.(png|json|ogg|mp3|tmj)$",
+      "description": "Path under public/assets. Lower case, no spaces."
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+      "uniqueItems": true
+    }
+  }
+}
